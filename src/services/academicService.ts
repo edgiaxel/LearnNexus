@@ -4,6 +4,8 @@ import type {
   AcademicSpace,
   ActivityEntityType,
   ActivityLogItem,
+  CreateStudentWorkspaceInput,
+  CreatedStudentWorkspace,
   ProjectOverview,
   ProjectUpdateInput,
   ResourceCategory,
@@ -41,6 +43,10 @@ import type {
   WorkspaceLayoutRow,
 } from '../types/database';
 import { createAppError, mapSupabaseError } from './errorMapper';
+import {
+  parseCreatedStudentWorkspace,
+  validateCreateWorkspaceInput,
+} from './onboardingUtils';
 import { normalizeStrokePoints } from './realtimeUtils';
 
 const TASK_SELECT_COLUMNS =
@@ -564,6 +570,78 @@ export class SupabaseAcademicRepository implements AcademicRepository {
         error: mapSupabaseError(
           err,
           'Unable to load your academic spaces right now.',
+        ),
+      };
+    }
+  }
+
+  async createStudentWorkspace(
+    input: CreateStudentWorkspaceInput,
+  ): Promise<RepositoryResult<CreatedStudentWorkspace>> {
+    const validation = validateCreateWorkspaceInput(input);
+    if (!validation.ok) {
+      return { ok: false, error: validation.error };
+    }
+
+    const clientCheck = requireSupabaseClient();
+    if (!clientCheck.ok) {
+      return { ok: false, error: clientCheck.error };
+    }
+
+    const client = clientCheck.client;
+    const {
+      courseCode,
+      courseName,
+      semester,
+      teamName,
+      projectTitle,
+      projectSummary,
+    } = validation.data;
+
+    try {
+      const sessionCheck = await requireActiveSession(client);
+      if (!sessionCheck.ok) {
+        return { ok: false, error: sessionCheck.error };
+      }
+
+      const { data, error } = await client.rpc('create_student_workspace', {
+        p_course_code: courseCode,
+        p_course_name: courseName,
+        p_semester: semester,
+        p_team_name: teamName,
+        p_project_title: projectTitle,
+        p_project_summary: projectSummary,
+      });
+
+      if (error) {
+        return {
+          ok: false,
+          error: mapSupabaseError(
+            error,
+            'Unable to create this academic space right now.',
+          ),
+        };
+      }
+
+      const parsed = parseCreatedStudentWorkspace(data);
+      if (!parsed) {
+        return {
+          ok: false,
+          error: createAppError(
+            'unknown',
+            'Workspace creation returned an unexpected server response. Please refresh your spaces.',
+            true,
+          ),
+        };
+      }
+
+      return { ok: true, data: parsed };
+    } catch (err) {
+      return {
+        ok: false,
+        error: mapSupabaseError(
+          err,
+          'Unable to create this academic space right now.',
         ),
       };
     }
