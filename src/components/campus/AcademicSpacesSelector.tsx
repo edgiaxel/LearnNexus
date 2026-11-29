@@ -3,8 +3,10 @@ import type {
   AcademicSpace,
   AppError,
   AsyncState,
+  CreatedStudentWorkspace,
 } from '../../types/contracts';
 import type { AcademicSpacesSelectorProps } from '../../types/components';
+import { CreateSpaceDialog } from './CreateSpaceDialog';
 
 interface SpaceEnterError {
   spaceId: string;
@@ -25,9 +27,11 @@ export function AcademicSpacesSelector({
   });
   const [enteringSpaceId, setEnteringSpaceId] = useState<string | null>(null);
   const [enterError, setEnterError] = useState<SpaceEnterError | null>(null);
+  const [createDialogOpen, setCreateDialogOpen] = useState(false);
 
   const loadSeqRef = useRef(0);
   const enterSeqRef = useRef(0);
+  const createOpenerRef = useRef<HTMLButtonElement | null>(null);
   const onSessionExpiredRef = useRef(onSessionExpired);
   onSessionExpiredRef.current = onSessionExpired;
 
@@ -81,12 +85,38 @@ export function AcademicSpacesSelector({
   }, [repository]);
 
   useEffect(() => {
+    setCreateDialogOpen(false);
     void loadSpaces();
     return () => {
       loadSeqRef.current += 1;
       enterSeqRef.current += 1;
     };
-  }, [loadSpaces, profile.id]);
+  }, [loadSpaces, profile.id, profile.isDemo]);
+
+  const handleOpenCreateDialog = () => {
+    if (profile.isDemo || enteringSpaceId !== null) return;
+    setCreateDialogOpen(true);
+  };
+
+  const handleCloseCreateDialog = useCallback(() => {
+    setCreateDialogOpen(false);
+    window.requestAnimationFrame(() => {
+      if (
+        createOpenerRef.current?.isConnected &&
+        document.activeElement !== createOpenerRef.current
+      ) {
+        createOpenerRef.current.focus();
+      }
+    });
+  }, []);
+
+  const handleSpaceCreated = useCallback(
+    (created: CreatedStudentWorkspace) => {
+      setCreateDialogOpen(false);
+      onSelectSpace(created.space, created.workspace);
+    },
+    [onSelectSpace],
+  );
 
   const handleEnterStudio = async (space: AcademicSpace) => {
     if (enteringSpaceId !== null) return;
@@ -158,6 +188,20 @@ export function AcademicSpacesSelector({
 
         {!isEmptyState && (
           <div className="flex flex-wrap items-center gap-2.5">
+            {!profile.isDemo && (
+              <button
+                ref={createOpenerRef}
+                type="button"
+                className="btn-primary"
+                data-testid="create-space-open-btn"
+                disabled={
+                  spacesState.status === 'loading' || enteringSpaceId !== null
+                }
+                onClick={handleOpenCreateDialog}
+              >
+                + Create New Space
+              </button>
+            )}
             <button
               type="button"
               className="btn-secondary"
@@ -239,32 +283,78 @@ export function AcademicSpacesSelector({
           data-testid="spaces-empty-state"
           className="surface-card mx-auto flex w-full max-w-[640px] flex-col gap-4 p-6 sm:p-7"
         >
-          <div className="flex flex-col gap-2">
-            <h2 className="m-0 text-[18px] font-semibold leading-6 text-[var(--color-text-charcoal)]">
-              No assigned academic spaces
-            </h2>
-            <p className="m-0 text-[14px] leading-6 text-[var(--color-text-secondary)]">
-              {spacesState.reason}
-            </p>
-          </div>
+          {profile.isDemo ? (
+            <>
+              <div className="flex flex-col gap-2">
+                <h2 className="m-0 text-[18px] font-semibold leading-6 text-[var(--color-text-charcoal)]">
+                  No assigned academic spaces
+                </h2>
+                <p className="m-0 text-[14px] leading-6 text-[var(--color-text-secondary)]">
+                  {spacesState.reason}
+                </p>
+              </div>
 
-          <div className="flex flex-wrap items-center gap-3">
-            <button
-              type="button"
-              className="btn-secondary"
-              onClick={() => void loadSpaces()}
-            >
-              Refresh Spaces
-            </button>
-            <button
-              type="button"
-              className="btn-primary"
-              data-testid="switch-profile-btn"
-              onClick={onSwitchProfile}
-            >
-              Switch Profile
-            </button>
-          </div>
+              <div className="flex flex-wrap items-center gap-3">
+                <button
+                  type="button"
+                  className="btn-secondary"
+                  onClick={() => void loadSpaces()}
+                >
+                  Refresh Spaces
+                </button>
+                <button
+                  type="button"
+                  className="btn-primary"
+                  data-testid="switch-profile-btn"
+                  onClick={onSwitchProfile}
+                >
+                  Switch Profile
+                </button>
+              </div>
+            </>
+          ) : (
+            <>
+              <div className="flex flex-col gap-2">
+                <h2 className="m-0 text-[18px] font-semibold leading-6 text-[var(--color-text-charcoal)]">
+                  Create your first academic space
+                </h2>
+                <p className="m-0 text-[14px] leading-6 text-[var(--color-text-secondary)]">
+                  Your personal account has no academic spaces yet. Create a
+                  course space and team project to open a persistent 2D studio
+                  where your brief, sprint tasks, resources, whiteboard, and
+                  studio chat stay saved in Postgres.
+                </p>
+              </div>
+
+              <div className="flex flex-wrap items-center gap-3">
+                <button
+                  ref={createOpenerRef}
+                  type="button"
+                  className="btn-primary"
+                  data-testid="create-space-open-btn"
+                  disabled={enteringSpaceId !== null}
+                  onClick={handleOpenCreateDialog}
+                >
+                  + Create New Space
+                </button>
+                <button
+                  type="button"
+                  className="btn-secondary"
+                  onClick={() => void loadSpaces()}
+                >
+                  Refresh Spaces
+                </button>
+                <button
+                  type="button"
+                  className="btn-ghost"
+                  data-testid="switch-profile-btn"
+                  onClick={onSwitchProfile}
+                >
+                  Switch Profile
+                </button>
+              </div>
+            </>
+          )}
         </div>
       )}
 
@@ -340,6 +430,35 @@ export function AcademicSpacesSelector({
             );
           })}
         </div>
+      )}
+
+      {profile.isDemo &&
+        (spacesState.status === 'success' || spacesState.status === 'empty') && (
+          <div
+            role="note"
+            data-testid="demo-fixed-spaces-note"
+            className={`rounded-[10px] border border-[var(--color-border-subtle)] bg-[var(--color-surface-secondary)] px-4 py-3 text-[13px] leading-5 text-[var(--color-text-secondary)] ${
+              isEmptyState ? 'mx-auto w-full max-w-[640px]' : 'w-full'
+            }`}
+          >
+            <p className="m-0">
+              <strong className="font-semibold text-[var(--color-text-charcoal)]">
+                Fixed demo spaces:
+              </strong>{' '}
+              Demo profiles use fixed seeded spaces (IF-4031, IF-3210). Sign out
+              or switch profiles to create a personal account and custom spaces.
+            </p>
+          </div>
+        )}
+
+      {!profile.isDemo && (
+        <CreateSpaceDialog
+          isOpen={createDialogOpen}
+          repository={repository}
+          onClose={handleCloseCreateDialog}
+          onCreated={handleSpaceCreated}
+          onSessionExpired={onSessionExpired}
+        />
       )}
     </section>
   );

@@ -343,3 +343,29 @@ export type BridgeEventName = keyof BridgeEvents;
 export type BridgeHandler<K extends BridgeEventName> = (
   payload: BridgeEvents[K],
 ) => void;
+
+export interface SignUpInput {
+  displayName: string;
+  email: string;
+  password: string;
+}
+
+export interface SignUpResult {
+  profile: StudentProfile | null;
+  requiresEmailConfirmation: boolean;
+  message?: string;
+}
+
+export interface CreateStudentWorkspaceInput {
+  courseCode: string;
+  courseName: string;
+  semester?: string;
+  teamName: string;
+  projectTitle: string;
+  projectSummary?: string;
+}
+
+export interface CreatedStudentWorkspace {
+  space: AcademicSpace;
+  workspace: TeamWorkspace;
+}

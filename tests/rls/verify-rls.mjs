@@ -215,8 +215,30 @@ async function verifyAnonActor(supabaseUrl, supabaseAnonKey) {
     );
   }
 
+  const { data: anonRpcData, error: anonRpcErr } = await anonClient.rpc(
+    'create_student_workspace',
+    {
+      p_course_code: 'CS-901',
+      p_course_name: 'Anon Blocked Space',
+      p_semester: '2026/2027 Odd',
+      p_team_name: 'Anon Blocked Team',
+      p_project_title: 'Anon Blocked Project',
+      p_project_summary: 'Anonymous callers must not execute create_student_workspace.',
+    },
+  );
+  assert.equal(
+    anonRpcErr?.code,
+    '42501',
+    'anon RPC create_student_workspace must fail with 42501',
+  );
+  assert.equal(
+    anonRpcData,
+    null,
+    'anon RPC create_student_workspace must return null data',
+  );
+
   console.log(
-    `PASS [anon]: ${ALL_TABLES.length}/${ALL_TABLES.length} tables blocked on SELECT and writes (42501, 0 rows)`,
+    `PASS [anon]: ${ALL_TABLES.length}/${ALL_TABLES.length} tables blocked on SELECT and writes (42501, 0 rows); create_student_workspace RPC blocked (42501)`,
   );
 }
 
@@ -730,8 +752,41 @@ async function verifyNadiaActor(supabaseUrl, supabaseAnonKey) {
       'activity_logs client insert must fail with 42501',
     );
 
+    const { data: nadiaRpcData, error: nadiaRpcErr } = await client.rpc(
+      'create_student_workspace',
+      {
+        p_course_code: 'CS-900',
+        p_course_name: 'Nadia Demo Guard Space',
+        p_semester: '2026/2027 Odd',
+        p_team_name: 'Demo Guard Team',
+        p_project_title: 'Demo Guard Project',
+        p_project_summary: 'Demo accounts must be blocked from creating custom spaces.',
+      },
+    );
+    assert.equal(
+      nadiaRpcErr?.code,
+      '42501',
+      'nadia demo account create_student_workspace RPC must fail with 42501',
+    );
+    assert.match(
+      nadiaRpcErr?.message ?? '',
+      /Demo profiles use fixed seeded spaces/i,
+      'nadia demo account RPC failure must state fixed seeded spaces policy',
+    );
+    assert.equal(nadiaRpcData, null);
+
+    const { data: postRpcClasses, error: postRpcClassesErr } = await client
+      .from('classes')
+      .select('id');
+    assert.equal(postRpcClassesErr, null);
+    assert.equal(
+      (postRpcClasses ?? []).length,
+      2,
+      'nadia must still have exactly 2 classes after rejected RPC',
+    );
+
     console.log(
-      'PASS [nadia.demo@learnnexus.edu]: 13/13 tables verified; CRUD + cleanup restored exact seeded counts (5+3 tasks, 4+2 resources, 2 notes, 0 strokes); javascript: rejected (23514); activity_logs client insert blocked (42501)',
+      'PASS [nadia.demo@learnnexus.edu]: 13/13 tables verified; CRUD + cleanup restored exact seeded counts (5+3 tasks, 4+2 resources, 2 notes, 0 strokes); javascript: rejected (23514); activity_logs client insert & demo RPC blocked (42501)',
     );
     return insertedMsg.id;
   } finally {
@@ -1307,8 +1362,45 @@ async function verifyRaniActor(supabaseUrl, supabaseAnonKey) {
     });
     assert.equal(actInsertErr?.code, '42501');
 
+    const { data: raniRpcData, error: raniRpcErr } = await client.rpc(
+      'create_student_workspace',
+      {
+        p_course_code: 'CS-902',
+        p_course_name: 'Rani Demo Guard Space',
+        p_semester: '2026/2027 Odd',
+        p_team_name: 'Demo Guard Team',
+        p_project_title: 'Demo Guard Project',
+        p_project_summary: 'Demo accounts must be blocked from creating custom spaces.',
+      },
+    );
+    assert.equal(
+      raniRpcErr?.code,
+      '42501',
+      'rani demo account create_student_workspace RPC must fail with 42501',
+    );
+    assert.match(
+      raniRpcErr?.message ?? '',
+      /Demo profiles use fixed seeded spaces/i,
+      'rani demo account RPC failure must state fixed seeded spaces policy',
+    );
+    assert.equal(
+      raniRpcData,
+      null,
+      'rani demo account RPC must return null data',
+    );
+
+    for (const table of NON_PROFILE_TABLES) {
+      const { data, error } = await client.from(table).select('*');
+      assert.equal(error, null, `rani post-RPC SELECT on ${table} must not error`);
+      assert.equal(
+        (data ?? []).length,
+        0,
+        `rani must still have 0 rows in ${table} after rejected create_student_workspace RPC`,
+      );
+    }
+
     console.log(
-      `PASS [rani.demo@learnnexus.edu]: 0 rows across ${NON_PROFILE_TABLES.length} non-profile tables; only own profile readable; all cross-team writes blocked`,
+      `PASS [rani.demo@learnnexus.edu]: 0 rows across ${NON_PROFILE_TABLES.length} non-profile tables; only own profile readable; all cross-team writes and create_student_workspace RPC blocked (42501)`,
     );
   } finally {
     await client.auth.signOut();

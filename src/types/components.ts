@@ -107,3 +107,10 @@ export interface StudioCollaborationBarProps {
   onRetryMessages: () => void;
   onInputFocusChange: (focused: boolean) => void;
 }
+
+export interface StudioGuideModalProps {
+  isOpen: boolean;
+  isDemoSession: boolean;
+  teamName: string;
+  onClose: () => void;
+}

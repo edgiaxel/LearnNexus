@@ -3,6 +3,8 @@ import { supabase } from '../lib/supabase';
 import {
   DEMO_PROFILE_DESCRIPTORS,
   type DemoProfileKey,
+  type SignUpInput,
+  type SignUpResult,
   type StudentProfile,
   type StudentRole,
 } from '../types/contracts';
@@ -13,6 +15,7 @@ import type {
   RepositoryResult,
 } from '../types/database';
 import { createAppError, mapSupabaseError } from './errorMapper';
+import { validateSignUpInput } from './onboardingUtils';
 
 const DEMO_CAMPUS_PASSWORD = 'DemoCampus2026!';
 
@@ -208,6 +211,108 @@ export class SupabaseAuthRepository implements AuthRepository {
       }
 
       return await loadProfileForUser(clientCheck.client, data.user);
+    } catch (err) {
+      return {
+        ok: false,
+        error: mapSupabaseError(
+          err,
+          'Unable to reach the authentication service. Please try again.',
+        ),
+      };
+    }
+  }
+
+  async signUpWithPassword(
+    input: SignUpInput,
+  ): Promise<RepositoryResult<SignUpResult>> {
+    const validation = validateSignUpInput(input);
+    if (!validation.ok) {
+      return { ok: false, error: validation.error };
+    }
+
+    const clientCheck = requireSupabaseClient();
+    if (!clientCheck.ok) {
+      return { ok: false, error: clientCheck.error };
+    }
+
+    const { displayName, email, password } = validation.data;
+
+    try {
+      const { data, error } = await clientCheck.client.auth.signUp({
+        email,
+        password,
+        options: {
+          data: {
+            display_name: displayName,
+            role: 'student',
+            is_demo: false,
+          },
+        },
+      });
+
+      if (error) {
+        return {
+          ok: false,
+          error: mapSupabaseError(
+            error,
+            'Unable to create your student account. Please try again.',
+          ),
+        };
+      }
+
+      if (
+        data.user &&
+        Array.isArray(data.user.identities) &&
+        data.user.identities.length === 0
+      ) {
+        return {
+          ok: false,
+          error: createAppError(
+            'validation',
+            'An account with this email already exists. Sign in instead.',
+            false,
+          ),
+        };
+      }
+
+      if (data.session && data.user) {
+        const profileResult = await loadProfileForUser(
+          clientCheck.client,
+          data.user,
+        );
+        if (!profileResult.ok) {
+          return { ok: false, error: profileResult.error };
+        }
+
+        return {
+          ok: true,
+          data: {
+            profile: profileResult.data,
+            requiresEmailConfirmation: false,
+          },
+        };
+      }
+
+      if (data.user && !data.session) {
+        return {
+          ok: true,
+          data: {
+            profile: null,
+            requiresEmailConfirmation: true,
+            message:
+              'Account created. Check your inbox to confirm your email before signing in.',
+          },
+        };
+      }
+
+      return {
+        ok: false,
+        error: createAppError(
+          'auth',
+          'Registration completed without returning user details. Please try signing in.',
+          false,
+        ),
+      };
     } catch (err) {
       return {
         ok: false,
