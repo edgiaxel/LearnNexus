@@ -9,7 +9,7 @@
 
 LearnNexus is a browser-based virtual campus built for university group projects. It pairs an accessible, warm-pastel React productivity workspace (**Cozy Digital Campus**) with an isolated 2D pixel-art studio powered by Phaser 3 and backed by Supabase Auth, 13-table PostgreSQL with Row Level Security (RLS), and Supabase Realtime. Instead of scattering project briefs, sprint tasks, reference links, and live collaboration across disconnected chat apps and temporary video calls, LearnNexus anchors every student team to a persistent academic course context and studio workspace.
 
-> **Current Status:** M4 Quality Freeze complete & M5 Production Deployment live (`typecheck` PASS, `17/17` unit tests, `4/4` live RLS actors across 13 tables, `26/26` Playwright E2E specs, `99`-module Vite bundle split, and Vercel smoke test passing at [https://learnnexus-nine.vercel.app](https://learnnexus-nine.vercel.app)). Ready for team semifinal submission steps (`docs/TEAM_SUBMISSION_CHECKLIST.md`). Track team issues on the [LearnNexus Kanban](https://github.com/users/edgiaxel/projects/5).
+> **Current Status:** M5.5 Public Demo Onboarding complete & M5 Production Deployment live (`typecheck` PASS, `27/27` unit tests, `4/4` live RLS actors across 13 tables, `28/28` Playwright E2E specs, `103`-module Vite bundle split, and Vercel smoke test passing at [https://learnnexus-nine.vercel.app](https://learnnexus-nine.vercel.app)). Visitors can either enter 1-click Demo Mode or create a personal Supabase Auth account and launch custom 2D team spaces. Track team issues on the [LearnNexus Kanban](https://github.com/users/edgiaxel/projects/5).
 
 ---
 
@@ -53,7 +53,8 @@ LearnNexus prioritizes an asynchronous-first, persistent student workflow while 
 | Multi-Zone Campus Portals & Dynamic Layout Editor (`UI-10`/`11`/`12`) | M7 | **Planned / Deferred** | Multi-room campus transitions and runtime `workspace_layouts.config_json` editor |
 | Lecturer Studio Management (`UI-08`) & Lecturer RLS Writes | M8 | **Planned / Deferred** | Course/team/roster creation and assignment publishing by lecturers (`U-02`) |
 | Binary Storage Uploads, Project Timeline & Deliverables (`UI-09`) | M9 (Remaining) | **Planned / Deferred** | Supabase Storage file buckets, timeline view, and deliverable review/grading |
-| Self-Service Signup, Avatar Picker, SSO, Admin (`U-03`), WebRTC Audio/Video | M10 / M6b | **Planned / Deferred** | Institutional auth/admin operations and browser peer media streams |
+| Self-Service Signup, Custom Space Creation & Studio Guide (Scoped M10a) | M5.5 | **Implemented & Tested** | Public landing showcase (`/previews/*.png`), Supabase Auth signup (`signUpWithPassword`), `create_student_workspace` RPC + `CreateSpaceDialog`, and 4-step `StudioGuideModal` |
+| Avatar Picker, Institutional SSO, Admin (`U-03`), WebRTC Audio/Video | M10 / M6b | **Planned / Deferred** | Avatar customization, institutional SSO/admin operations, and browser peer media streams |
 
 ---
 
@@ -70,9 +71,9 @@ LearnNexus prioritizes an asynchronous-first, persistent student workflow while 
 | Path | Purpose |
 |---|---|
 | `src/app/` | Application shell (`App.tsx`) and route/workstation contracts (`routerContract.ts`) |
-| `src/components/` | `entry/` (`EntryGateway`), `campus/` (`AcademicSpacesSelector`), `workstation/` (`WorkstationPanel`, `ProjectOverviewPanel`, `TasksSprintBoardPanel`, `ResourceLibraryPanel`, `WhiteboardPanel`), and `realtime/` (`StudioCollaborationBar`) |
+| `src/components/` | `entry/` (`EntryGateway`, `CampusLandingShowcase`), `campus/` (`AcademicSpacesSelector`, `CreateSpaceDialog`), `onboarding/` (`StudioGuideModal`), `workstation/` (`WorkstationPanel`, `ProjectOverviewPanel`, `TasksSprintBoardPanel`, `ResourceLibraryPanel`, `WhiteboardPanel`), and `realtime/` (`StudioCollaborationBar`) |
 | `src/game/` | Isolated Phaser 3 host (`PhaserHost.tsx`), `createGame.ts`, `CampusScene.ts`, `eventBridge.ts`, and `campusStudioMap.json` |
-| `src/services/` | Typed repositories (`authService.ts`, `academicService.ts`, `realtimeService.ts`, `realtimeUtils.ts`, `errorMapper.ts`) |
+| `src/services/` | Typed repositories (`authService.ts`, `academicService.ts`, `onboardingUtils.ts`, `realtimeService.ts`, `realtimeUtils.ts`, `errorMapper.ts`) |
 | `supabase/` | Ordered SQL migrations and idempotent demo seed (`supabase/seed.sql`) |
 | `tests/` | Unit guards (`tests/unit/`), 4-actor 13-table RLS verifier (`tests/rls/verify-rls.mjs`), and Playwright E2E specs (`tests/e2e/`) |
 | `docs/` | Canonical specs (`PRD.md`, `DESIGN.md`, `ARCHITECTURE.md`, `MILESTONES.md`), engineering report (`REPORT.md`), semifinal proposal (`PROPOSAL_SEMIFINAL.md`), usability sheet (`USABILITY_TEST_SHEET.md`), and team checklist (`TEAM_SUBMISSION_CHECKLIST.md`) |
@@ -162,10 +163,11 @@ LearnNexus provides three fictional, non-sensitive student demonstration account
 | `bima.demo@learnnexus.edu` | `Bima Santoso (Demo)` | `student` | Enrolled in `IF-4031` (`Team SibukTA`) only; ideal paired session with Nadia for live multiplayer and RLS cross-team isolation |
 | `rani.demo@learnnexus.edu` | `Rani Kusuma (Demo)` | `guest_demo` | Enrolled in `0` courses; verifies honest empty states (`UI-02`) and strict RLS read/write blocking |
 
-### Entering Demo Accounts
+### Entering Demo Accounts & Public Self-Serve Onboarding
 
-- **Recommended (One-Click Demo Mode):** On `UI-01` Entry Gateway, choose a profile card (`Nadia`, `Bima`, or `Rani`) and click **Enter Campus as Demo**.
-- **Credential Sign-In:** Use the **Student Sign In** form with one of the demo emails above; demo login credentials for local verification are documented in `supabase/seed.sql` and `src/services/authService.ts` (or request access details from the Team Lead).
+- **Recommended (One-Click Demo Mode):** On `UI-01` Entry Gateway, choose a profile card (`Nadia`, `Bima`, or `Rani`) and click **Enter Campus as Demo** (demo profiles stay locked to fixed seeded spaces).
+- **Public Personal Account & Create Space:** Click **Create Personal Account** on `UI-01` to register a personal Supabase Auth student account, click **+ Create New Space** on `UI-02` (backed by `public.create_student_workspace` RPC, max 5 custom spaces per user), and follow the 4-step **Studio Guide** on first studio entry.
+- **Credential Sign-In:** Use the **Student Sign In** form with a personal account or one of the demo emails above; demo login credentials for local verification are documented in `supabase/seed.sql` and `src/services/authService.ts`.
 
 ### Resetting Seeded Demo Data
 

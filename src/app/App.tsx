@@ -9,6 +9,7 @@ import {
 } from 'react';
 import { AcademicSpacesSelector } from '../components/campus/AcademicSpacesSelector';
 import { EntryGateway } from '../components/entry/EntryGateway';
+import { StudioGuideModal } from '../components/onboarding/StudioGuideModal';
 import { StudioCollaborationBar } from '../components/realtime/StudioCollaborationBar';
 import { WorkstationPanel } from '../components/workstation/WorkstationPanel';
 import type { LocalAvatarIdentity } from '../game/PhaserHost';
@@ -48,6 +49,25 @@ interface HealthSnapshot {
 }
 
 const SELECTED_CLASS_STORAGE_KEY = 'learnnexus:selectedClassId';
+const GUIDE_DISMISSED_PREFIX = 'learnnexus:guideDismissed:';
+
+function readGuideDismissed(userId: string): boolean {
+  try {
+    return (
+      window.localStorage.getItem(`${GUIDE_DISMISSED_PREFIX}${userId}`) === '1'
+    );
+  } catch {
+    return false;
+  }
+}
+
+function writeGuideDismissed(userId: string): void {
+  try {
+    window.localStorage.setItem(`${GUIDE_DISMISSED_PREFIX}${userId}`, '1');
+  } catch {
+    // Ignore storage failures in restricted browser contexts.
+  }
+}
 
 const WORKSTATION_LEGEND: ReadonlyArray<{ id: WorkstationId; hint: string }> = [
   { id: 'overview', hint: 'West study pod' },
@@ -104,6 +124,7 @@ export function App() {
     useState<WorkstationId | null>(null);
   const [activeWorkstation, setActiveWorkstation] =
     useState<WorkstationId | null>(null);
+  const [studioGuideOpen, setStudioGuideOpen] = useState(false);
   const [signingOut, setSigningOut] = useState(false);
   const [supabaseState, setSupabaseState] = useState<
     AsyncState<HealthSnapshot>
@@ -130,9 +151,12 @@ export function App() {
   >(INITIAL_SYNC_REVISIONS);
 
   const canvasWrapperRef = useRef<HTMLDivElement | null>(null);
+  const studioGuideBtnRef = useRef<HTMLButtonElement | null>(null);
   const profileRef = useRef<StudentProfile | null>(null);
   profileRef.current = profile;
   const intentionalSignOutRef = useRef(false);
+  const studioGuideOpenRef = useRef(studioGuideOpen);
+  studioGuideOpenRef.current = studioGuideOpen;
   const realtimeConnRef = useRef<StudioRealtimeConnection | null>(null);
   const chatOpenRef = useRef(chatOpen);
   chatOpenRef.current = chatOpen;
@@ -320,6 +344,7 @@ export function App() {
       writeSelectedClassId(null);
       setActiveWorkstation(null);
       setNearbyWorkstation(null);
+      setStudioGuideOpen(false);
       setActiveWorkspace(null);
       setWorkspaceLayout(null);
       resetCollaborationState();
@@ -344,6 +369,7 @@ export function App() {
         writeSelectedClassId(null);
         setActiveWorkstation(null);
         setNearbyWorkstation(null);
+        setStudioGuideOpen(false);
         setActiveWorkspace(null);
         setWorkspaceLayout(null);
         resetCollaborationState();
@@ -509,6 +535,7 @@ export function App() {
     });
     const unsubInteract = eventBridge.on('workstation:interact', (payload) => {
       setChatOpen(false);
+      setStudioGuideOpen(false);
       eventBridge.emit('ui:input-focus', { focused: false });
       setActiveWorkstation(payload.workstationId);
     });
@@ -519,6 +546,19 @@ export function App() {
     };
   }, []);
 
+  useEffect(() => {
+    if (route === 'workspace' && activeWorkspace && profile) {
+      if (!profile.isDemo && !readGuideDismissed(profile.id)) {
+        setStudioGuideOpen(true);
+        eventBridge.emit('ui:input-focus', { focused: true });
+      } else {
+        setStudioGuideOpen(false);
+      }
+      return;
+    }
+    setStudioGuideOpen(false);
+  }, [route, activeWorkspace?.teamId, profile?.id, profile?.isDemo]);
+
   const restoreCanvasFocus = useCallback(() => {
     window.requestAnimationFrame(() => {
       const container = canvasWrapperRef.current?.querySelector<HTMLElement>(
@@ -528,6 +568,28 @@ export function App() {
     });
   }, []);
 
+  const handleOpenStudioGuide = useCallback(() => {
+    setStudioGuideOpen(true);
+    eventBridge.emit('ui:input-focus', { focused: true });
+  }, []);
+
+  const handleCloseStudioGuide = useCallback(() => {
+    if (profile) {
+      writeGuideDismissed(profile.id);
+    }
+    setStudioGuideOpen(false);
+    eventBridge.emit('ui:input-focus', { focused: false });
+    window.requestAnimationFrame(() => {
+      const active = document.activeElement;
+      if (!active || active === document.body) {
+        const container = canvasWrapperRef.current?.querySelector<HTMLElement>(
+          '[data-testid="phaser-canvas-container"]',
+        );
+        container?.focus({ preventScroll: true });
+      }
+    });
+  }, [profile]);
+
   const handlePhaserReady = useCallback(() => {
     if (localIdentity) {
       eventBridge.emit('avatar:local-identity', localIdentity);
@@ -536,6 +598,9 @@ export function App() {
       eventBridge.emit('avatar:remote-sync', {
         players: remotePlayersRef.current,
       });
+    }
+    if (studioGuideOpenRef.current) {
+      eventBridge.emit('ui:input-focus', { focused: true });
     }
   }, [localIdentity]);
 
@@ -589,6 +654,7 @@ export function App() {
     writeSelectedClassId(null);
     setActiveWorkstation(null);
     setNearbyWorkstation(null);
+    setStudioGuideOpen(false);
     setActiveWorkspace(null);
     setWorkspaceLayout(null);
     resetCollaborationState();
@@ -604,6 +670,7 @@ export function App() {
       writeSelectedClassId(null);
       setActiveWorkstation(null);
       setNearbyWorkstation(null);
+      setStudioGuideOpen(false);
       setActiveWorkspace(null);
       setWorkspaceLayout(null);
       resetCollaborationState();
@@ -884,7 +951,7 @@ export function App() {
           />
         ) : route === 'workspace' && activeWorkspace && profile ? (
           <>
-            <div className="flex flex-wrap items-baseline justify-between gap-2">
+            <div className="flex flex-wrap items-center justify-between gap-3">
               <div className="flex flex-col gap-0.5">
                 <h1 className="m-0 text-[22px] font-semibold leading-7 text-[var(--color-text-charcoal)]">
                   Team Workspace Studio
@@ -894,10 +961,28 @@ export function App() {
                   {activeWorkspace.teamName})
                 </p>
               </div>
-              <p className="m-0 text-[13px] text-[var(--color-text-secondary)]">
-                Use WASD or Arrow keys to walk. Press E near a workstation.
-              </p>
+              <div className="flex flex-wrap items-center gap-3">
+                <p className="m-0 text-[13px] text-[var(--color-text-secondary)]">
+                  Use WASD or Arrow keys to walk. Press E near a workstation.
+                </p>
+                <button
+                  ref={studioGuideBtnRef}
+                  type="button"
+                  className="btn-secondary"
+                  data-testid="studio-guide-btn"
+                  onClick={handleOpenStudioGuide}
+                >
+                  Studio Guide
+                </button>
+              </div>
             </div>
+
+            <StudioGuideModal
+              isOpen={studioGuideOpen}
+              isDemoSession={profile.isDemo}
+              teamName={activeWorkspace.teamName}
+              onClose={handleCloseStudioGuide}
+            />
 
             <StudioCollaborationBar
               currentUser={profile}
