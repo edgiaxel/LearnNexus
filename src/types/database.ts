@@ -12,6 +12,8 @@ import type {
   AvatarFacing,
   AvatarMovePacket,
   CharacterSpriteKey,
+  CreateStudentWorkspaceInput,
+  CreatedStudentWorkspace,
   DemoProfileKey,
   ProjectOverview,
   ProjectUpdateInput,
@@ -22,6 +24,8 @@ import type {
   ResourceCreateInput,
   ResourceItem,
   RoomMessage,
+  SignUpInput,
+  SignUpResult,
   SprintTask,
   StudentProfile,
   StudentRole,
@@ -171,6 +175,7 @@ export interface AuthRepository {
     email: string,
     password: string,
   ): Promise<RepositoryResult<StudentProfile>>;
+  signUpWithPassword(input: SignUpInput): Promise<RepositoryResult<SignUpResult>>;
   signInAsDemoProfile(
     demoKey: DemoProfileKey,
   ): Promise<RepositoryResult<StudentProfile>>;
@@ -182,6 +187,9 @@ export interface AuthRepository {
 
 export interface AcademicRepository {
   getMyAcademicSpaces(): Promise<RepositoryResult<AcademicSpace[]>>;
+  createStudentWorkspace(
+    input: CreateStudentWorkspaceInput,
+  ): Promise<RepositoryResult<CreatedStudentWorkspace>>;
   getTeamWorkspace(classId: string): Promise<RepositoryResult<TeamWorkspace>>;
   getTeamMembers(teamId: string): Promise<RepositoryResult<TeamMemberSummary[]>>;
   getProjectOverview(teamId: string): Promise<RepositoryResult<ProjectOverview>>;
