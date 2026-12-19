@@ -1,0 +1,247 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      background: #F7F4EC;
+      color: #30343B;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      overflow: hidden;
+    }
+    .pixel-img {
+      image-rendering: pixelated;
+      image-rendering: crisp-edges;
+    }
+    .bottom-wash {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 1340px;
+      bottom: 0;
+      background: #EEF1E8;
+      border-top: 2px solid #E3E5DC;
+    }
+    .preview-col {
+      position: absolute;
+      top: 250px;
+      left: 80px;
+      right: 80px;
+      height: 870px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 18px;
+    }
+    .preview-col h2 {
+      font-size: 44px;
+      font-weight: 700;
+      color: #343A40;
+      line-height: 1.12;
+    }
+    .preview-pill {
+      align-self: flex-start;
+      padding: 10px 20px;
+      border-radius: 10px;
+      background: #4A6B46;
+      color: #FFFFFF;
+      font-size: 28px;
+      font-weight: 700;
+    }
+    .preview-card {
+      background: #FFFFFF;
+      border: 2px solid #4A6B46;
+      border-radius: 16px;
+      padding: 12px;
+    }
+    .preview-card img {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-radius: 10px;
+    }
+    .arch-col {
+      position: absolute;
+      top: 250px;
+      left: 80px;
+      right: 80px;
+      height: 870px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 16px;
+    }
+    .arch-col h2 {
+      font-size: 44px;
+      font-weight: 700;
+      color: #343A40;
+      line-height: 1.12;
+    }
+    .a-card {
+      background: #FFFFFF;
+      border: 2px solid #4A6B46;
+      border-radius: 14px;
+      padding: 18px 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .a-card strong {
+      font-size: 30px;
+      color: #343A40;
+    }
+    .a-card span {
+      font-size: 28px;
+      color: #5C665C;
+      line-height: 1.25;
+    }
+    .a-mid {
+      align-self: center;
+      padding: 10px 24px;
+      border-radius: 9999px;
+      background: #4A6B46;
+      color: #FFFFFF;
+      font-size: 28px;
+      font-weight: 700;
+    }
+    .db-pills {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .db-p {
+      padding: 16px 22px;
+      border-radius: 12px;
+      font-size: 28px;
+      font-weight: 700;
+      color: #30343B;
+    }
+
+    .live-wrap {
+      position: absolute;
+      inset: 0;
+    }
+    .top-pill {
+      position: absolute;
+      top: 244px;
+      left: 80px;
+      right: 80px;
+      height: 68px;
+      background: #4A6B46;
+      color: #FFFFFF;
+      border-radius: 14px;
+      padding: 0 22px;
+      display: flex;
+      align-items: center;
+      font-size: 28px;
+      font-weight: 700;
+      z-index: 6;
+    }
+    .stage-box {
+      position: absolute;
+      top: 326px;
+      left: 80px;
+      width: 920px;
+      height: 784px;
+      background: #FFFFFF;
+      border: 2px solid #E3E5DC;
+      border-radius: 16px;
+      z-index: 1;
+    }
+    .pixel-vid {
+      position: absolute;
+      top: 326px;
+      left: 80px;
+      width: 920px;
+      height: 784px;
+      object-fit: contain;
+      border-radius: 16px;
+      image-rendering: pixelated;
+      image-rendering: crisp-edges;
+      z-index: 2;
+    }
+  </style>
+
+  <div id="root" data-composition-id="s04-realtime-arch" data-width="1080" data-height="1920">
+    <div class="bottom-wash" data-layout-ignore="true"></div>
+
+    <div id="vr-s4-preview" class="clip preview-col" data-start="0" data-duration="2.45">
+      <h2>Live Multi-User Collaboration</h2>
+      <div class="preview-pill">Nadia &amp; Bima · Concurrent Sync</div>
+      <div class="preview-card">
+        <img
+          src="assets/images/09-multiuser-realtime-split.png"
+          alt="Nadia and Bima collaborating live in split screen"
+          width="1280"
+          height="720"
+          class="pixel-img"
+        />
+      </div>
+    </div>
+
+    <div id="vr-s4-arch" class="clip arch-col" data-start="2.45" data-duration="11.85">
+      <h2>Decoupled Architecture</h2>
+      <div id="va-react" class="a-card">
+        <strong>React 19 Productivity Drawers</strong>
+        <span>Overview, Sprint Tasks, Resources, Whiteboard</span>
+      </div>
+      <div id="va-bridge" class="a-mid">Typed eventBridge.ts</div>
+      <div id="va-phaser" class="a-card" style="border-color: #F1D2BC; background: #FFFDF9;">
+        <strong>Phaser 3.88.2 Spatial Canvas</strong>
+        <span>Lazy-loaded ADR-012 crisp 2D studio</span>
+      </div>
+      <div class="db-pills">
+        <div id="va-db1" class="db-p" style="background: #C9D7BA;">Supabase Auth &amp; Realtime Sync</div>
+        <div id="va-db2" class="db-p" style="background: #DAD2E9;">13 Postgres Tables + Row Level Security</div>
+      </div>
+    </div>
+
+    <div id="vr-s4-live" class="clip live-wrap" data-start="14.3" data-duration="11.55">
+      <div class="top-pill">
+        <span id="vr-s4-badge">Nadia &amp; Bima · 64 px Proximity &amp; Chat</span>
+      </div>
+      <div class="stage-box"></div>
+    </div>
+
+    <video
+      id="vr-chat"
+      class="clip pixel-vid"
+      src="assets/clips/take-b-walk-chat-stacked.mp4"
+      data-start="14.3"
+      data-duration="5.85"
+      data-playback-rate="1.755"
+      muted
+      playsinline
+    ></video>
+
+    <video
+      id="vr-wb"
+      class="clip pixel-vid"
+      src="assets/clips/take-b-whiteboard-stacked.mp4"
+      data-start="20.15"
+      data-duration="5.7"
+      data-playback-rate="1.09"
+      muted
+      playsinline
+    ></video>
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ paused: true });
+
+    tl.fromTo("#va-react", { opacity: 0.25, y: 12 }, { opacity: 1, y: 0, duration: 0.3, ease: "power4.out" }, 2.45);
+    tl.fromTo("#va-phaser", { opacity: 0.25, y: 12 }, { opacity: 1, y: 0, duration: 0.3, ease: "power4.out" }, 4.2);
+    tl.fromTo("#va-bridge", { opacity: 0.25, scale: 0.94 }, { opacity: 1, scale: 1, duration: 0.25, ease: "power4.out" }, 6.5);
+    tl.fromTo("#va-db1", { opacity: 0.25, y: 12 }, { opacity: 1, y: 0, duration: 0.28, ease: "power4.out" }, 8.5);
+    tl.fromTo("#va-db2", { opacity: 0.25, y: 12 }, { opacity: 1, y: 0, duration: 0.28, ease: "power4.out" }, 11.2);
+
+    const badge = document.querySelector("#vr-s4-badge");
+    tl.call(() => {
+      if (badge) badge.textContent = "Nadia & Bima · 64 px Proximity & Studio Chat";
+    }, [], 14.3);
+    tl.call(() => {
+      if (badge) badge.textContent = "Team Whiteboard · Live Cross-Screen Sync";
+    }, [], 20.15);
+
+    window.__timelines["s04-realtime-arch"] = tl;
+  </script>
+</template>

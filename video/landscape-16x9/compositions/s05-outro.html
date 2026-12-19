@@ -1,0 +1,171 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      background: #F7F4EC;
+      color: #30343B;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      overflow: hidden;
+    }
+    .ledger-stage {
+      position: absolute;
+      inset: 0;
+      padding: 58px 88px 148px 88px;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+    .ledger-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+    }
+    .ledger-head h2 {
+      font-size: 50px;
+      font-weight: 700;
+      color: #343A40;
+      letter-spacing: -0.02em;
+    }
+    .ledger-head span {
+      font-size: 28px;
+      font-weight: 600;
+      color: #5C665C;
+    }
+    .ledger-cols {
+      flex: 1;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 36px;
+    }
+    .ledger-card {
+      background: #FFFFFF;
+      border: 2px solid #E3E5DC;
+      border-radius: 16px;
+      padding: 28px 34px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      box-shadow: 0 10px 24px rgba(48, 52, 59, 0.06);
+    }
+    .col-pill {
+      align-self: flex-start;
+      padding: 10px 20px;
+      border-radius: 10px;
+      font-size: 28px;
+      font-weight: 700;
+    }
+    .item-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      list-style: none;
+    }
+    .item-row {
+      padding: 16px 20px;
+      background: #EEF1E8;
+      border-radius: 12px;
+      font-size: 29px;
+      font-weight: 600;
+      color: #30343B;
+      line-height: 1.28;
+    }
+    .planned-row {
+      background: #F7ECE4;
+      color: #30343B;
+    }
+
+    .end-stage {
+      position: absolute;
+      inset: 0;
+      padding: 80px 120px 148px 120px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 26px;
+      text-align: center;
+    }
+    .end-mark {
+      padding: 18px 40px;
+      border-radius: 16px;
+      background: #FFFFFF;
+      border: 2px solid #4A6B46;
+      font-size: 76px;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      color: #343A40;
+      box-shadow: 0 12px 28px rgba(48, 52, 59, 0.08);
+    }
+    .end-cta {
+      padding: 18px 36px;
+      border-radius: 12px;
+      background: #4A6B46;
+      color: #FFFFFF;
+      font-size: 36px;
+      font-weight: 700;
+    }
+    .end-links {
+      font-size: 30px;
+      font-weight: 600;
+      color: #5C665C;
+      line-height: 1.5;
+    }
+  </style>
+
+  <div id="root" data-composition-id="s05-outro" data-width="1920" data-height="1080">
+    <div id="s5-ledger" class="clip ledger-stage" data-start="0" data-duration="17.1">
+      <div class="ledger-head">
+        <h2>Verified Progress &amp; Final Day Plan</h2>
+        <span>STACK 2026 Honesty Standard</span>
+      </div>
+
+      <div class="ledger-cols">
+        <div id="col-built" class="ledger-card" style="border-color: #4A6B46;">
+          <div class="col-pill" style="background: #4A6B46; color: #FFFFFF;">Built &amp; Live Today</div>
+          <ul class="item-list">
+            <li id="b1" class="item-row">Entry Gateway, Demo &amp; Personal Sign-Up</li>
+            <li id="b2" class="item-row">2D Pixel Studio &amp; 4 Workstations</li>
+            <li id="b3" class="item-row">Realtime Sync, Proximity &amp; Room Chat</li>
+            <li id="b4" class="item-row">Self-Serve Spaces RPC &amp; Studio Guide</li>
+            <li id="b5" class="item-row">27/27 Unit · 4/4 RLS (13 Tables) · 28/28 E2E</li>
+          </ul>
+        </div>
+
+        <div id="col-planned" class="ledger-card" style="border-color: #F1D2BC;">
+          <div class="col-pill" style="background: #F1D2BC; color: #30343B;">Planned for Final Day (19 Dec)</div>
+          <ul class="item-list">
+            <li id="p1" class="item-row planned-row">Lecturer Studio Management (UI-08, M8)</li>
+            <li id="p2" class="item-row planned-row">Multi-Zone Campus Portals (UI-10/11/12)</li>
+            <li id="p3" class="item-row planned-row">Deliverables &amp; Storage Uploads (UI-09)</li>
+            <li id="p4" class="item-row planned-row">Structured Peer Usability Study (Dec 7-16)</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div id="s5-end" class="clip end-stage" data-start="17.1" data-duration="5.15" data-hold="true">
+      <div class="end-mark">LearnNexus</div>
+      <div id="s5-cta" class="end-cta">Try Live: learnnexus-nine.vercel.app</div>
+      <div class="end-links">
+        <div>github.com/edgiaxel/LearnNexus</div>
+        <div>Team SibukTA · STMIK LIKMI · Case 1: Smarter Campus &amp; Learning</div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ paused: true });
+
+    tl.fromTo("#col-built", { borderColor: "#E3E5DC" }, { borderColor: "#4A6B46", duration: 0.3, ease: "power4.out" }, 0.2);
+    tl.fromTo(["#b1", "#b2", "#b3", "#b4", "#b5"], { opacity: 0.55, x: -10 }, { opacity: 1, x: 0, duration: 0.28, stagger: 1.5, ease: "power4.out" }, 0.4);
+
+    tl.fromTo("#col-planned", { borderColor: "#E3E5DC" }, { borderColor: "#4A6B46", duration: 0.3, ease: "power4.out" }, 9.1);
+    tl.fromTo(["#p1", "#p2", "#p3", "#p4"], { opacity: 0.55, x: 10 }, { opacity: 1, x: 0, duration: 0.28, stagger: 1.7, ease: "power4.out" }, 9.3);
+
+    tl.fromTo("#s5-end", { opacity: 0.2, scale: 0.96 }, { opacity: 1, scale: 1, duration: 0.4, ease: "power4.out" }, 17.1);
+    tl.fromTo("#s5-cta", { y: 8, opacity: 0.3 }, { y: 0, opacity: 1, duration: 0.3, ease: "power4.out" }, 17.35);
+
+    window.__timelines["s05-outro"] = tl;
+  </script>
+</template>

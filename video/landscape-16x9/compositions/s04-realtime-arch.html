@@ -1,0 +1,341 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      background: #F7F4EC;
+      color: #30343B;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      overflow: hidden;
+    }
+    .pixel-img {
+      image-rendering: pixelated;
+      image-rendering: crisp-edges;
+    }
+    .preview-stage {
+      position: absolute;
+      inset: 0;
+      padding: 46px 88px 156px 88px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+    .preview-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .preview-head h2 {
+      font-size: 46px;
+      font-weight: 700;
+      color: #343A40;
+      letter-spacing: -0.02em;
+    }
+    .preview-pill {
+      padding: 10px 20px;
+      border-radius: 10px;
+      background: #4A6B46;
+      color: #FFFFFF;
+      font-size: 28px;
+      font-weight: 700;
+    }
+    .preview-frame {
+      flex: 1;
+      background: #FFFFFF;
+      border: 2px solid #4A6B46;
+      border-radius: 16px;
+      padding: 12px;
+      box-shadow: 0 12px 28px rgba(48, 52, 59, 0.08);
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .preview-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      border-radius: 10px;
+    }
+
+    .arch-stage {
+      position: absolute;
+      inset: 0;
+      padding: 48px 88px 168px 88px;
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+    }
+    .arch-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+    }
+    .arch-header h2 {
+      font-size: 48px;
+      font-weight: 700;
+      color: #343A40;
+      letter-spacing: -0.02em;
+    }
+    .arch-header span {
+      font-size: 28px;
+      font-weight: 600;
+      color: #4A6B46;
+    }
+    .arch-diagram {
+      flex: 1;
+      background: #FFFFFF;
+      border: 2px solid #E3E5DC;
+      border-radius: 16px;
+      padding: 24px 34px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: 0 12px 28px rgba(48, 52, 59, 0.08);
+    }
+    .arch-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+    .arch-node {
+      flex: 1;
+      border: 2px solid #C9D7BA;
+      background: #EEF1E8;
+      border-radius: 14px;
+      padding: 22px 26px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .arch-node h3 {
+      font-size: 32px;
+      font-weight: 700;
+      color: #343A40;
+    }
+    .arch-node p {
+      font-size: 28px;
+      color: #5C665C;
+      font-weight: 500;
+      line-height: 1.28;
+    }
+    .arch-bridge {
+      width: 310px;
+      background: #FFFFFF;
+      border: 2px solid #4A6B46;
+      border-radius: 14px;
+      padding: 18px 22px;
+      text-align: center;
+    }
+    .arch-bridge strong {
+      display: block;
+      font-size: 30px;
+      color: #4A6B46;
+    }
+    .arch-bridge span {
+      font-size: 28px;
+      color: #5C665C;
+    }
+    .db-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+    .db-box {
+      border-radius: 14px;
+      padding: 20px 24px;
+      border: 2px solid #E3E5DC;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .db-box h4 {
+      font-size: 31px;
+      font-weight: 700;
+      color: #343A40;
+    }
+    .db-box p {
+      font-size: 28px;
+      color: #30343B;
+      line-height: 1.28;
+    }
+
+    .live-stage {
+      position: absolute;
+      inset: 0;
+    }
+    .topbar {
+      position: absolute;
+      top: 34px;
+      left: 88px;
+      right: 88px;
+      height: 76px;
+      background: #FFFFFF;
+      border: 2px solid #E3E5DC;
+      border-radius: 14px;
+      padding: 0 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      z-index: 6;
+    }
+    .topbar-left {
+      font-size: 30px;
+      font-weight: 700;
+      color: #343A40;
+    }
+    .topbar-badge {
+      padding: 8px 18px;
+      border-radius: 10px;
+      font-size: 28px;
+      font-weight: 600;
+      background: #4A6B46;
+      color: #FFFFFF;
+    }
+    .video-box {
+      position: absolute;
+      top: 128px;
+      left: 88px;
+      width: 1744px;
+      height: 828px;
+      background: #FFFFFF;
+      border: 2px solid #E3E5DC;
+      border-radius: 16px;
+      z-index: 1;
+    }
+    .pixel-vid {
+      position: absolute;
+      top: 128px;
+      left: 88px;
+      width: 1744px;
+      height: 828px;
+      object-fit: contain;
+      border-radius: 16px;
+      image-rendering: pixelated;
+      image-rendering: crisp-edges;
+      z-index: 2;
+    }
+  </style>
+
+  <div id="root" data-composition-id="s04-realtime-arch" data-width="1920" data-height="1080">
+    <!-- 0.0 -> 2.45s: Live Multi-User Split Preview -->
+    <div id="s4-preview" class="clip preview-stage" data-start="0" data-duration="2.45">
+      <div class="preview-head">
+        <h2>Live Multi-User Collaboration</h2>
+        <span class="preview-pill">Nadia &amp; Bima · Concurrent Sync</span>
+      </div>
+      <div class="preview-frame">
+        <img
+          src="assets/images/09-multiuser-realtime-split.png"
+          alt="Nadia and Bima collaborating live in split screen"
+          width="1280"
+          height="720"
+          class="pixel-img"
+        />
+      </div>
+    </div>
+
+    <!-- 2.45 -> 14.30s: Decoupled Architecture Diagram -->
+    <div id="s4-arch" class="clip arch-stage" data-start="2.45" data-duration="11.85">
+      <div class="arch-header">
+        <h2>Decoupled Architecture &amp; Postgres RLS Security</h2>
+        <span>Async-First Persistence (ADR-013)</span>
+      </div>
+
+      <div class="arch-diagram" data-hold="true">
+        <div class="arch-row">
+          <div id="node-react" class="arch-node" style="background: #EEF1E8; border-color: #4A6B46;">
+            <h3>React 19 Productivity UI</h3>
+            <p>Overview, Sprint Tasks CRUD, Resources, Whiteboard drawers</p>
+          </div>
+
+          <div id="node-bridge" class="arch-bridge">
+            <strong>eventBridge.ts</strong>
+            <span>Typed Pub/Sub</span>
+          </div>
+
+          <div id="node-phaser" class="arch-node" style="background: #F1D2BC; border-color: #E3E5DC;">
+            <h3>Phaser 3.88.2 Canvas</h3>
+            <p>Lazy chunk · ADR-012 crisp pixel studio &amp; collisions</p>
+          </div>
+        </div>
+
+        <svg width="100%" height="48" viewBox="0 0 1600 48" aria-hidden="true">
+          <line id="arch-line-1" x1="400" y1="0" x2="400" y2="44" stroke="#4A6B46" stroke-width="4" stroke-dasharray="52" stroke-dashoffset="52" />
+          <line id="arch-line-2" x1="800" y1="0" x2="800" y2="44" stroke="#4A6B46" stroke-width="4" stroke-dasharray="52" stroke-dashoffset="52" />
+          <line id="arch-line-3" x1="1200" y1="0" x2="1200" y2="44" stroke="#4A6B46" stroke-width="4" stroke-dasharray="52" stroke-dashoffset="52" />
+        </svg>
+
+        <div id="node-supabase" class="db-row">
+          <div id="db-1" class="db-box" style="background: #C9D7BA;">
+            <h4>Supabase Auth</h4>
+            <p>Demo profiles &amp; self-serve student signup</p>
+          </div>
+          <div id="db-2" class="db-box" style="background: #C9DFE8;">
+            <h4>Supabase Realtime</h4>
+            <p>Presence, 12 Hz avatar sync &amp; live room chat</p>
+          </div>
+          <div id="db-3" class="db-box" style="background: #DAD2E9;">
+            <h4>13 Postgres Tables + RLS</h4>
+            <p>Team-scoped policies &amp; trigger activity logs</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 14.30 -> 25.85s: Split-Screen Live Footage -->
+    <div id="s4-live" class="clip live-stage" data-start="14.3" data-duration="11.55">
+      <div class="topbar">
+        <div class="topbar-left">Live Multi-User Collaboration · Nadia &amp; Bima</div>
+        <div id="s4-live-badge" class="topbar-badge">64 px Proximity &amp; Studio Chat Bubbles</div>
+      </div>
+      <div class="video-box"></div>
+    </div>
+
+    <video
+      id="v-s4-chat"
+      class="clip pixel-vid"
+      src="assets/clips/take-b-walk-chat.mp4"
+      data-start="14.3"
+      data-duration="5.85"
+      data-playback-rate="1.755"
+      muted
+      playsinline
+    ></video>
+
+    <video
+      id="v-s4-wb"
+      class="clip pixel-vid"
+      src="assets/clips/take-b-whiteboard-sync.mp4"
+      data-start="20.15"
+      data-duration="5.7"
+      data-playback-rate="1.09"
+      muted
+      playsinline
+    ></video>
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ paused: true });
+
+    tl.fromTo("#node-react", { opacity: 0.25, y: 12 }, { opacity: 1, y: 0, duration: 0.35, ease: "power4.out" }, 2.45);
+    tl.fromTo("#node-phaser", { opacity: 0.25, y: 12 }, { opacity: 1, y: 0, duration: 0.35, ease: "power4.out" }, 4.2);
+    tl.fromTo("#node-bridge", { opacity: 0.25, scale: 0.94 }, { opacity: 1, scale: 1, duration: 0.3, ease: "power4.out" }, 6.5);
+
+    tl.fromTo(["#arch-line-1", "#arch-line-2", "#arch-line-3"], { strokeDashoffset: 52 }, { strokeDashoffset: 0, duration: 0.4, ease: "power2.inOut" }, 8.2);
+    tl.fromTo("#db-1", { opacity: 0.25, y: 12 }, { opacity: 1, y: 0, duration: 0.3, ease: "power4.out" }, 8.5);
+    tl.fromTo("#db-2", { opacity: 0.25, y: 12 }, { opacity: 1, y: 0, duration: 0.3, ease: "power4.out" }, 10.2);
+    tl.fromTo("#db-3", { opacity: 0.25, y: 12 }, { opacity: 1, y: 0, duration: 0.3, ease: "power4.out" }, 11.9);
+
+    const badge = document.querySelector("#s4-live-badge");
+    tl.call(() => {
+      if (badge) badge.textContent = "64 px Proximity & Studio Chat Bubbles";
+    }, [], 14.3);
+    tl.call(() => {
+      if (badge) badge.textContent = "Team Whiteboard · Live Cross-Screen Sync";
+    }, [], 20.15);
+
+    window.__timelines["s04-realtime-arch"] = tl;
+  </script>
+</template>

@@ -49,20 +49,19 @@ Complete every checklist item below in order before uploading the final STACK 20
 
 ## 5. Semifinal Explanatory Video (`<= 2:00`, `>= 1080p`)
 
-- [ ] Review raw automated captures created by the QA pipeline:
-  - `recordings/take-a-single-user-core-crud-1080p.mp4` (Entry -> Academic Space -> 2D navigation -> Task/Overview/Resource persistence across reload)
-  - `recordings/take-b-multi-user-splitscreen-1080p.mp4` (Split-screen Nadia + Bima live avatar sync, proximity ring, Studio Chat + speech bubble, and Team Whiteboard sync)
-- [ ] Record a short **team introduction** (camera/audio introducing SibukTA, project name, and Case 1) and clean **English voiceover**.
-- [ ] Edit into one cohesive video with readable **English subtitles** covering:
-  1. Team & Case 1 problem context (`Donelan & Kear, 2024` fragmentation insight).
-  2. Proposed Cozy Digital Campus solution & architecture highlight.
+- [x] Refresh and review raw automated captures created by the QA pipeline (`scripts/record-demo.mjs`):
+  - `recordings/take-a-single-user-core-crud-1080p.mp4` (`64.40s`, Entry -> Academic Space -> 2D navigation -> Task/Overview/Resource persistence across reload)
+  - `recordings/take-b-multi-user-splitscreen-1080p.mp4` (`32.93s`, Split-screen Nadia + Bima live avatar sync, proximity ring, Studio Chat + speech bubble, and Team Whiteboard sync)
+- [x] Master the 4-member team introduction and clean English voiceover (`video/scripts/master-audio.py`: cut false starts, pause-tightened, two-pass `-16 LUFS` loudnorm) plus crossfaded `submission/BGM.mp3` mixed at `45%` in transitions and `24%` under speech.
+- [x] Render HyperFrames projects (`video/landscape-16x9/` and `video/reel-9x16/`) with readable burned-in English subtitles covering:
+  1. Team SibukTA & Case 1 problem context (`Donelan & Kear, 2024` fragmentation insight).
+  2. Proposed Cozy Digital Campus solution & decoupled React/Phaser/Supabase architecture (`13` RLS tables).
   3. Live walkthrough of `Take A` (durable student workflow) + `Take B` (multi-user realtime + whiteboard).
-  4. Honest progress summary: what is **implemented & tested** vs what remains **planned** for Final Day / post-semifinal (`UI-08` Lecturer Studio, Multi-Zone Campus Portals `UI-10/11/12`, Deliverables `UI-09` + Storage).
-- [ ] Check final video file compliance:
-  - Duration strictly **`<= 2 minutes` (`<= 120 seconds`)**
-  - Resolution **`>= 1080p` (`1920x1080`)**
-  - Clear audio and readable English narration/subtitles
-  - Published/submitted via the exact platform/link format required by GDGoC ITB (`Instagram Reel` / submission form instructions).
+  4. Honest progress summary: what is **implemented & tested** vs what remains **planned** for Final Day / post-semifinal (`UI-08` Lecturer Studio, Multi-Zone Campus Portals `UI-10/11/12`, Deliverables `UI-09` + Storage, Peer Usability Study).
+- [x] Verify final rendered MP4 files match compliance specs (`ffprobe`, `volumedetect`, `hyperframes check/audio`, contact sheets):
+  - `submission/SibukTA_LearnNexus_Semifinal_Video_1080p.mp4`: **`114.50s` (`<= 120s`)**, **`1920x1080`**, `30 fps` H.264 + 48kHz stereo AAC (`16,516,594` bytes, `-18.9 dB` mean / `-1.0 dB` max, `0` audio warnings)
+  - `submission/SibukTA_LearnNexus_Semifinal_Reel_9x16.mp4`: **`114.50s` (`<= 120s`)**, **`1080x1920` (`9:16`)**, `30 fps` H.264 + 48kHz stereo AAC (`13,412,155` bytes, `-18.9 dB` mean / `-1.0 dB` max, `0` audio warnings)
+- [ ] Publish/submit the rendered MP4(s) via the exact platform/link format required by GDGoC ITB (`Instagram Reel` / STACK 2026 submission form instructions).
 
 ---
 

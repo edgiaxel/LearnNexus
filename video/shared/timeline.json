@@ -1,0 +1,80 @@
+{
+  "totalDuration": 114.5,
+  "fps": 30,
+  "scenes": [
+    { "id": "s01-intro", "start": 0.0, "duration": 16.4, "voId": "vo-01", "voStart": 0.45, "voDuration": 15.72 },
+    { "id": "s02-problem-solution", "start": 16.4, "duration": 25.8, "voId": "vo-02", "voStart": 16.6, "voDuration": 25.32 },
+    { "id": "s03-prototype", "start": 42.2, "duration": 24.2, "voId": "vo-03", "voStart": 42.45, "voDuration": 23.616 },
+    { "id": "s04-realtime-arch", "start": 66.4, "duration": 25.85, "voId": "vo-04", "voStart": 66.65, "voDuration": 25.32 },
+    { "id": "s05-outro", "start": 92.25, "duration": 22.25, "voId": "vo-05", "voStart": 92.5, "voDuration": 19.392 }
+  ],
+  "bgmAutomation": {
+    "version": 1,
+    "lanes": [
+      {
+        "target": "volume",
+        "points": [
+          { "t": 0.0, "v": 0.45 },
+          { "t": 0.15, "v": 0.45 },
+          { "t": 0.50, "v": 0.24 },
+          { "t": 16.15, "v": 0.24 },
+          { "t": 16.38, "v": 0.36 },
+          { "t": 16.62, "v": 0.24 },
+          { "t": 41.90, "v": 0.24 },
+          { "t": 42.18, "v": 0.38 },
+          { "t": 42.47, "v": 0.24 },
+          { "t": 66.05, "v": 0.24 },
+          { "t": 66.35, "v": 0.38 },
+          { "t": 66.67, "v": 0.24 },
+          { "t": 91.95, "v": 0.24 },
+          { "t": 92.22, "v": 0.38 },
+          { "t": 92.52, "v": 0.24 },
+          { "t": 111.85, "v": 0.24 },
+          { "t": 112.25, "v": 0.45 },
+          { "t": 114.50, "v": 0.45 }
+        ]
+      }
+    ]
+  },
+  "captions": [
+    { "id": "c01", "speaker": "Edgi", "start": 0.45, "end": 1.24, "text": "Hello everyone," },
+    { "id": "c02", "speaker": "Edgi", "start": 1.32, "end": 3.56, "text": "we are Team SibukTA from STMIK LIKMI," },
+    { "id": "c03", "speaker": "Edgi", "start": 3.56, "end": 5.52, "text": "consisting of me, Edgi," },
+    { "id": "c04", "speaker": "Edgi", "start": 5.60, "end": 7.68, "text": "Deffa, Jonathan, and Khaerul." },
+    { "id": "c05", "speaker": "Edgi", "start": 7.76, "end": 10.10, "text": "For Case 1, Smarter Campus and Learning," },
+    { "id": "c06", "speaker": "Edgi", "start": 10.18, "end": 13.45, "text": "we built LearnNexus, a persistent 2D virtual campus" },
+    { "id": "c07", "speaker": "Edgi", "start": 13.45, "end": 16.16, "text": "for university group projects." },
+
+    { "id": "c08", "speaker": "Deffa", "start": 16.60, "end": 20.58, "text": "When we interviewed our classmates, everyone shared the same frustration:" },
+    { "id": "c09", "speaker": "Deffa", "start": 20.66, "end": 22.14, "text": "delegating tasks is messy," },
+    { "id": "c10", "speaker": "Deffa", "start": 22.22, "end": 23.80, "text": "teammates fall out of sync," },
+    { "id": "c11", "speaker": "Deffa", "start": 23.88, "end": 27.86, "text": "switching across chat apps and task boards causes communication errors," },
+    { "id": "c12", "speaker": "Deffa", "start": 27.94, "end": 30.72, "text": "and standard campus portals feel boring." },
+    { "id": "c13", "speaker": "Deffa", "start": 30.82, "end": 35.42, "text": "Research by Donelan and Kear in 2024 confirmed this same pattern." },
+    { "id": "c14", "speaker": "Deffa", "start": 35.50, "end": 41.90, "text": "So LearnNexus solves this by connecting courses to a cozy, persistent 2D team studio." },
+
+    { "id": "c15", "speaker": "Khaerul", "start": 42.45, "end": 44.08, "text": "Let's walk through the live prototype." },
+    { "id": "c16", "speaker": "Khaerul", "start": 44.16, "end": 48.88, "text": "Students sign in with Demo Mode or create a personal account to launch their own space." },
+    { "id": "c17", "speaker": "Khaerul", "start": 48.96, "end": 50.58, "text": "Inside the crisp pixel-art studio," },
+    { "id": "c18", "speaker": "Khaerul", "start": 50.66, "end": 54.34, "text": "you walk with WASD and press E at four workstations:" },
+    { "id": "c19", "speaker": "Khaerul", "start": 54.42, "end": 56.76, "text": "Project Overview, Sprint Tasks," },
+    { "id": "c20", "speaker": "Khaerul", "start": 56.84, "end": 59.86, "text": "Resource Library, and Team Whiteboard." },
+    { "id": "c21", "speaker": "Khaerul", "start": 59.94, "end": 63.56, "text": "Here, we create a task and reload the browser," },
+    { "id": "c22", "speaker": "Khaerul", "start": 63.66, "end": 66.05, "text": "every change saves directly to Postgres, so nothing is lost." },
+
+    { "id": "c23", "speaker": "Jonathan", "start": 66.65, "end": 69.00, "text": "Now, look at two students collaborating live." },
+    { "id": "c24", "speaker": "Jonathan", "start": 69.10, "end": 73.20, "text": "We separate React productivity drawers from Phaser 3 spatial rendering" },
+    { "id": "c25", "speaker": "Jonathan", "start": 73.28, "end": 74.96, "text": "through a typed event bridge," },
+    { "id": "c26", "speaker": "Jonathan", "start": 75.06, "end": 80.82, "text": "backed by Supabase Auth, Realtime, and 13 Postgres tables protected by Row Level Security." },
+    { "id": "c27", "speaker": "Jonathan", "start": 80.92, "end": 84.26, "text": "As Nadia and Bima walk closer, proximity cues appear." },
+    { "id": "c28", "speaker": "Jonathan", "start": 84.36, "end": 86.80, "text": "Studio Chat triggers live speech bubbles," },
+    { "id": "c29", "speaker": "Jonathan", "start": 86.88, "end": 91.95, "text": "and whiteboard sticky notes and sketches sync immediately across both screens." },
+
+    { "id": "c30", "speaker": "Edgi", "start": 92.50, "end": 95.12, "text": "Today, our student studio, live sync," },
+    { "id": "c31", "speaker": "Edgi", "start": 95.22, "end": 98.36, "text": "personal space creation, and automated RLS," },
+    { "id": "c32", "speaker": "Edgi", "start": 98.46, "end": 101.52, "text": "along with browser tests, are complete and live on Vercel." },
+    { "id": "c33", "speaker": "Edgi", "start": 101.60, "end": 105.74, "text": "For Final Day, we will build Lecturer Studio Management, multi-zone campus portals," },
+    { "id": "c34", "speaker": "Edgi", "start": 105.82, "end": 109.60, "text": "deliverable file uploads, and run structured peer usability tests." },
+    { "id": "c35", "speaker": "Edgi", "start": 109.68, "end": 111.88, "text": "Thank you, and try LearnNexus now." }
+  ]
+}

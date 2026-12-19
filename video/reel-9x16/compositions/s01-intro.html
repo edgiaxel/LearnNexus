@@ -1,0 +1,258 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      background: #F7F4EC;
+      color: #30343B;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      overflow: hidden;
+    }
+    .pixel-img {
+      image-rendering: pixelated;
+      image-rendering: crisp-edges;
+    }
+    .bottom-wash {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 1340px;
+      bottom: 0;
+      background: #EEF1E8;
+      border-top: 2px solid #E3E5DC;
+    }
+    /* Safe margins: top >= 236px, left/right 80px, bottom <= 1140px */
+    .safe-stage {
+      position: absolute;
+      top: 240px;
+      left: 80px;
+      right: 80px;
+      height: 890px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 20px;
+    }
+    .tag {
+      align-self: flex-start;
+      padding: 10px 22px;
+      border-radius: 9999px;
+      background: #EEF1E8;
+      border: 2px solid #A4B99C;
+      font-size: 28px;
+      font-weight: 700;
+      color: #30343B;
+    }
+    .hero-h1 {
+      font-size: 62px;
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      line-height: 1.06;
+      color: #343A40;
+    }
+    .hero-sub {
+      font-size: 32px;
+      font-weight: 500;
+      line-height: 1.3;
+      color: #5C665C;
+    }
+    .hero-frame {
+      background: #FFFFFF;
+      border: 2px solid #4A6B46;
+      border-radius: 16px;
+      padding: 10px;
+      box-shadow: 0 12px 28px rgba(48, 52, 59, 0.08);
+    }
+    .hero-frame img {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-radius: 10px;
+    }
+
+    .team-stage {
+      position: absolute;
+      top: 240px;
+      left: 80px;
+      right: 80px;
+      height: 890px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .team-title {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+    }
+    .team-title h2 {
+      font-size: 42px;
+      font-weight: 700;
+      color: #343A40;
+    }
+    .team-title span {
+      font-size: 28px;
+      font-weight: 600;
+      color: #5C665C;
+    }
+    .team-grid {
+      flex: 1;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      grid-template-rows: 1fr 1fr;
+      gap: 16px;
+    }
+    .m-card {
+      background: #FFFFFF;
+      border: 2px solid #E3E5DC;
+      border-radius: 14px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    .m-card img {
+      width: 100%;
+      height: 280px;
+      object-fit: cover;
+      display: block;
+    }
+    .m-body {
+      padding: 12px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .m-name {
+      font-size: 29px;
+      font-weight: 700;
+      color: #343A40;
+    }
+    .m-role {
+      font-size: 28px;
+      font-weight: 500;
+      color: #5C665C;
+      line-height: 1.2;
+    }
+
+    .studio-stage {
+      position: absolute;
+      top: 240px;
+      left: 80px;
+      right: 80px;
+      height: 890px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      justify-content: center;
+    }
+    .studio-stage h2 {
+      font-size: 44px;
+      font-weight: 700;
+      color: #343A40;
+      line-height: 1.12;
+    }
+    .chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .chip {
+      padding: 10px 18px;
+      border-radius: 10px;
+      font-size: 28px;
+      font-weight: 600;
+      color: #30343B;
+    }
+  </style>
+
+  <div id="root" data-composition-id="s01-intro" data-width="1080" data-height="1920">
+    <div class="bottom-wash" data-layout-ignore="true"></div>
+
+    <div id="v-s1-hero" class="clip safe-stage" data-start="0" data-duration="2.1">
+      <div class="tag">STACK 2026 · Case 1</div>
+      <h1 class="hero-h1">LearnNexus</h1>
+      <p class="hero-sub">Cozy 2D Virtual Campus</p>
+      <div class="hero-frame">
+        <img
+          src="assets/images/03-studio-pixel-canvas.png"
+          alt="LearnNexus 2D team studio"
+          width="1280"
+          height="720"
+          class="pixel-img"
+        />
+      </div>
+    </div>
+
+    <div id="v-s1-team" class="clip team-stage" data-start="2.1" data-duration="5.8">
+      <div class="team-title">
+        <h2>Team SibukTA</h2>
+        <span>STMIK LIKMI</span>
+      </div>
+      <div class="team-grid">
+        <div id="vc-edgi" class="m-card">
+          <img src="assets/images/Edgi.jpeg" alt="Edgi Axel Limandibrata" width="1200" height="1600" style="object-position: 50% 42%;" />
+          <div class="m-body">
+            <div class="m-name">Edgi Axel</div>
+            <div class="m-role">Team Leader</div>
+          </div>
+        </div>
+        <div id="vc-deffa" class="m-card">
+          <img src="assets/images/Deffa.jpeg" alt="Deffa Kiane Basyar" width="1200" height="1600" style="object-position: 52% 40%;" />
+          <div class="m-body">
+            <div class="m-name">Deffa Kiane</div>
+            <div class="m-role">UI/UX &amp; Concept</div>
+          </div>
+        </div>
+        <div id="vc-jonathan" class="m-card">
+          <img src="assets/images/Jonathan.jpeg" alt="Jonathan Lukas Wijaya" width="1200" height="1600" style="object-position: 55% 32%;" />
+          <div class="m-body">
+            <div class="m-name">Jonathan Lukas</div>
+            <div class="m-role">Architect</div>
+          </div>
+        </div>
+        <div id="vc-khaerul" class="m-card">
+          <img src="assets/images/Khaerul.jpeg" alt="Khaerul Husnaen" width="1200" height="1600" style="object-position: 45% 28%;" />
+          <div class="m-body">
+            <div class="m-name">Khaerul Husnaen</div>
+            <div class="m-role">Assets &amp; Layout</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="v-s1-studio" class="clip studio-stage" data-start="7.9" data-duration="8.5">
+      <h2>Smarter Campus &amp; Learning</h2>
+      <div class="chip-row">
+        <span id="vc-p1" class="chip" style="background: #C9D7BA;">Course Hierarchy</span>
+        <span id="vc-p2" class="chip" style="background: #F1D2BC;">4 Workstations</span>
+        <span id="vc-p3" class="chip" style="background: #C9DFE8;">Postgres Saved</span>
+      </div>
+      <div class="hero-frame">
+        <img
+          src="assets/images/04-workstation-overview.png"
+          alt="LearnNexus crisp pixel-art studio"
+          width="1280"
+          height="720"
+          class="pixel-img"
+        />
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ paused: true });
+
+    tl.fromTo("#v-s1-team", { opacity: 0.35, y: 12 }, { opacity: 1, y: 0, duration: 0.26, ease: "power4.out" }, 2.1);
+    tl.fromTo("#vc-edgi", { borderColor: "#E3E5DC", scale: 1 }, { borderColor: "#4A6B46", scale: 1.02, duration: 0.22, ease: "power4.out" }, 3.8);
+    tl.fromTo("#vc-deffa", { borderColor: "#E3E5DC", scale: 1 }, { borderColor: "#4A6B46", scale: 1.02, duration: 0.22, ease: "power4.out" }, 5.1);
+    tl.fromTo("#vc-jonathan", { borderColor: "#E3E5DC", scale: 1 }, { borderColor: "#4A6B46", scale: 1.02, duration: 0.22, ease: "power4.out" }, 5.9);
+    tl.fromTo("#vc-khaerul", { borderColor: "#E3E5DC", scale: 1 }, { borderColor: "#4A6B46", scale: 1.02, duration: 0.22, ease: "power4.out" }, 6.6);
+
+    tl.fromTo("#v-s1-studio", { opacity: 0.35, y: 12 }, { opacity: 1, y: 0, duration: 0.28, ease: "power4.out" }, 7.9);
+    tl.fromTo("#vc-p1", { y: 10, opacity: 0.4 }, { y: 0, opacity: 1, duration: 0.22, ease: "power4.out" }, 9.8);
+    tl.fromTo("#vc-p2", { y: 10, opacity: 0.4 }, { y: 0, opacity: 1, duration: 0.22, ease: "power4.out" }, 11.8);
+    tl.fromTo("#vc-p3", { y: 10, opacity: 0.4 }, { y: 0, opacity: 1, duration: 0.22, ease: "power4.out" }, 13.8);
+
+    window.__timelines["s01-intro"] = tl;
+  </script>
+</template>

@@ -17,10 +17,10 @@ LearnNexus is a browser-based virtual campus built for university group projects
 
 | Member | Role | Competition Context |
 |---|---|---|
-| Edgi Axel | Team lead | STACK 2026 — Case 1: Smarter Campus and Learning |
-| Jonathan Lukas Wijaya | Team member (`[CONFIRM EXACT TEAM ROLE]`) | STACK 2026 — Case 1: Smarter Campus and Learning |
-| Deffa Kiane | Team member (`[CONFIRM EXACT TEAM ROLE]`) | STACK 2026 — Case 1: Smarter Campus and Learning |
-| Khaerul Husnaen | Team member (`[CONFIRM EXACT TEAM ROLE]`) | STACK 2026 — Case 1: Smarter Campus and Learning |
+| Edgi Axel Limandibrata | Team Leader & Project Technical Lead | STACK 2026: Case 1: Smarter Campus and Learning |
+| Deffa Kiane Basyar | Product Concept & UI/UX Designer | STACK 2026: Case 1: Smarter Campus and Learning |
+| Jonathan Lukas Wijaya | Systems Architect | STACK 2026: Case 1: Smarter Campus and Learning |
+| Khaerul Husnaen | Visual Asset Curator & Environment Coordinator | STACK 2026: Case 1: Smarter Campus and Learning |
 
 ---
 

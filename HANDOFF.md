@@ -1,12 +1,19 @@
-# Handoff — M5.5 Public Demo Onboarding & Self-Serve Spaces (Scoped M10a)
+# Handoff - M5.5 Public Demo Onboarding & M5 Semifinal Video Deliverables
 
-- **Branch / Worktree:** `main` (merged `feature/public-demo-onboarding` via `--no-ff`, which integrated 3 isolated `wt` lanes: `feature/public-demo-data`, `feature/public-demo-landing`, `feature/public-demo-spaces-guide`; temporary worktrees and lane branches removed)
-- **Owner:** Main Orchestrator (with 3 isolated worktree lanes)
+- **Branch / Worktree:** `main` (includes merged `feature/public-demo-onboarding` M5.5 deliverables plus `video/` HyperFrames video projects and rendered MP4s in `submission/`)
+- **Owner:** Main Orchestrator
 - **Live Production URL:** `https://learnnexus-nine.vercel.app` (`zeenity/learnnexus`)
-- **Linked Contract:** `UI_CONTRACT.md` (Locked M0–M5.5 contracts on `main`)
+- **Linked Contracts:** `UI_CONTRACT.md` (Locked M0-M5.5 contracts on `main`), `video/VIDEO_CONTRACT.md` (Semifinal `16:9` & `9:16` render contract)
 - **Date:** 30 November 2026
 
 ## Completed Scope & Exit Criteria
+
+- **M5 Semifinal Video Deliverables (`video/` & `submission/`):**
+  - Refreshed raw live `1080p` Playwright captures against M5.5 (`recordings/take-a-single-user-core-crud-1080p.mp4` `64.40s`, `recordings/take-b-multi-user-splitscreen-1080p.mp4` `32.93s`) and sliced `16:9` + `9:16` silent clips via `video/scripts/slice-clips.py`.
+  - Mastered 4-member English voiceovers (`vo-01..05`, denoised & pause-tightened, two-pass `-16 LUFS`) and built crossfaded `bgm-loop.mp3` mixed at `45%` in intro/transitions/outro and `24%` under speech via `video/scripts/master-audio.py` + `video/shared/timeline.json` (`114.50s` total).
+  - Authored Cozy Digital Campus HyperFrames projects (`video/landscape-16x9/` & `video/reel-9x16/`) matching `DESIGN.md` tokens, with burned-in captions, honest Built & Live vs. Planned for Final Day cards, `0` errors on `hyperframes check --json`, and verified delivery MP4s:
+    - `submission/SibukTA_LearnNexus_Semifinal_Video_1080p.mp4`: `1920x1080`, `30 fps` H.264 + 48kHz stereo AAC, `114.50s` (`1m 54.5s`), `16,516,594` bytes, `-18.9 dB` mean / `-1.0 dB` max loudness.
+    - `submission/SibukTA_LearnNexus_Semifinal_Reel_9x16.mp4`: `1080x1920` (`9:16`), `30 fps` H.264 + 48kHz stereo AAC, `114.50s` (`1m 54.5s`), `13,412,155` bytes, `-18.9 dB` mean / `-1.0 dB` max loudness.
 
 - **Phase 1 Shared Contracts (`feature/public-demo-onboarding`):**
   - Locked `SignUpInput`, `SignUpResult`, `CreateStudentWorkspaceInput`, `CreatedStudentWorkspace` in `src/types/contracts.ts`, extended `AuthRepository` / `AcademicRepository` in `src/types/database.ts`, added `StudioGuideModalProps` in `src/types/components.ts`, updated `UI_CONTRACT.md` Section 7 with M5.5 lane ownership and `data-testid` / focus-order invariants, and staged 5 verified real screenshots in `public/previews/`.
@@ -27,10 +34,13 @@
 - `npm run build` (`tsc --noEmit && vite build`): **PASS** (`103` modules; lazy `PhaserHost` + `vendor-phaser` chunk split preserved)
 - `npx playwright test --reporter=list`: **PASS** (`28/28` tests across all suites including `tests/e2e/m5b-public-onboarding.spec.ts`, `0` failed, `0` skipped)
 - Live Vercel Production Deploy (`https://learnnexus-nine.vercel.app`): **PASS** (deployed and smoke-tested post-merge)
+- `npx -y hyperframes check` on `video/landscape-16x9` & `video/reel-9x16`: **PASS** (`0` lint/runtime/layout/craft/audio errors on both)
+- `submission/SibukTA_LearnNexus_Semifinal_Video_1080p.mp4` (`ffprobe` + `volumedetect` + `hyperframes audio` + 12-frame sheet): **PASS** (`1920x1080`, `30 fps`, `114.50s`, `16,516,594` bytes, `-18.9 dB` mean / `-1.0 dB` peak, `0` warnings)
+- `submission/SibukTA_LearnNexus_Semifinal_Reel_9x16.mp4` (`ffprobe` + `volumedetect` + `hyperframes audio` + 12-frame sheet): **PASS** (`1080x1920`, `30 fps`, `114.50s`, `13,412,155` bytes, `-18.9 dB` mean / `-1.0 dB` peak, `0` warnings)
 
 ## Remaining Team Submission Actions Before 30 November 2026, 23:59 WIB
 
 Tracked in `docs/TEAM_SUBMISSION_CHECKLIST.md`:
-1. Sign official Declaration of Originality (`https://s.id/DeclarationOfOriginalitySTACK2026`) by all 4 members.
-2. Run 5–10 real peer usability tests (`docs/USABILITY_TEST_SHEET.md`) and replace Section 6 placeholder in `docs/PROPOSAL_SEMIFINAL.md` with factual measured results.
-3. Confirm teammate roles, export `<= 10`-page A4 Proposal PDF with Declaration appendix, and finalize the `<= 2:00` `>= 1080p` English video before 23:59 WIB.
+1. Confirm official Declaration of Originality (`https://s.id/DeclarationOfOriginalitySTACK2026`) is signed by all 4 members and appended to the Proposal PDF.
+2. Run 5-10 real peer usability tests (`docs/USABILITY_TEST_SHEET.md`) and replace Section 6 placeholder in `docs/PROPOSAL_SEMIFINAL.md` with factual measured results before final PDF export (`<= 10` A4 content pages).
+3. Publish/upload `submission/SibukTA_LearnNexus_Semifinal_Video_1080p.mp4` (`16:9`) / `submission/SibukTA_LearnNexus_Semifinal_Reel_9x16.mp4` (`9:16`) and the final Proposal PDF via the official STACK 2026 portal before 23:59 WIB.

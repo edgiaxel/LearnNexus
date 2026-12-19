@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      :root {
+        --ground: #F7F4EC;
+        --surface: #FFFFFF;
+        --surface-alt: #EEF1E8;
+        --border: #E3E5DC;
+        --ink: #30343B;
+        --ink-muted: #5C665C;
+        --sage: #4A6B46;
+      }
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        width: 1080px;
+        height: 1920px;
+        overflow: hidden;
+        background: var(--ground);
+        color: var(--ink);
+        font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      }
+      #root {
+        position: relative;
+        width: 1080px;
+        height: 1920px;
+        background: var(--ground);
+        overflow: hidden;
+      }
+    </style>
+  </head>
+  <body>
+    <div
+      id="root"
+      data-composition-id="main"
+      data-start="0"
+      data-duration="114.5"
+      data-width="1080"
+      data-height="1920"
+    >
+      <div
+        id="s01-intro"
+        data-composition-id="s01-intro"
+        data-composition-src="compositions/s01-intro.html"
+        data-start="0"
+        data-duration="16.4"
+        data-track-index="0"
+        data-track-kind="graphics"
+        data-width="1080"
+        data-height="1920"
+      ></div>
+
+      <div
+        id="s02-problem-solution"
+        data-composition-id="s02-problem-solution"
+        data-composition-src="compositions/s02-problem-solution.html"
+        data-start="16.4"
+        data-duration="25.8"
+        data-track-index="0"
+        data-track-kind="graphics"
+        data-width="1080"
+        data-height="1920"
+      ></div>
+
+      <div
+        id="s03-prototype"
+        data-composition-id="s03-prototype"
+        data-composition-src="compositions/s03-prototype.html"
+        data-start="42.2"
+        data-duration="24.2"
+        data-track-index="0"
+        data-track-kind="graphics"
+        data-width="1080"
+        data-height="1920"
+      ></div>
+
+      <div
+        id="s04-realtime-arch"
+        data-composition-id="s04-realtime-arch"
+        data-composition-src="compositions/s04-realtime-arch.html"
+        data-start="66.4"
+        data-duration="25.85"
+        data-track-index="0"
+        data-track-kind="graphics"
+        data-width="1080"
+        data-height="1920"
+      ></div>
+
+      <div
+        id="s05-outro"
+        data-composition-id="s05-outro"
+        data-composition-src="compositions/s05-outro.html"
+        data-start="92.25"
+        data-duration="22.25"
+        data-track-index="0"
+        data-track-kind="graphics"
+        data-width="1080"
+        data-height="1920"
+      ></div>
+
+      <div
+        id="captions"
+        data-composition-id="captions"
+        data-composition-src="compositions/captions.html"
+        data-start="0"
+        data-duration="114.5"
+        data-track-index="1"
+        data-track-kind="captions"
+        data-width="1080"
+        data-height="1920"
+        style="z-index: 20;"
+      ></div>
+
+      <hf-audio-group id="voiceover"></hf-audio-group>
+
+      <audio
+        id="vo-01"
+        src="assets/audio/vo-01-edgi-open.mp3"
+        data-start="0.45"
+        data-duration="15.72"
+        data-volume="1"
+        data-audio-group="voiceover"
+        data-track-index="2"
+      ></audio>
+      <audio
+        id="vo-02"
+        src="assets/audio/vo-02-deffa.mp3"
+        data-start="16.6"
+        data-duration="25.32"
+        data-volume="1"
+        data-audio-group="voiceover"
+        data-track-index="2"
+      ></audio>
+      <audio
+        id="vo-03"
+        src="assets/audio/vo-03-khaerul.mp3"
+        data-start="42.45"
+        data-duration="23.616"
+        data-volume="1"
+        data-audio-group="voiceover"
+        data-track-index="2"
+      ></audio>
+      <audio
+        id="vo-04"
+        src="assets/audio/vo-04-jonathan.mp3"
+        data-start="66.65"
+        data-duration="25.32"
+        data-volume="1"
+        data-audio-group="voiceover"
+        data-track-index="2"
+      ></audio>
+      <audio
+        id="vo-05"
+        src="assets/audio/vo-05-edgi-close.mp3"
+        data-start="92.5"
+        data-duration="19.392"
+        data-volume="1"
+        data-audio-group="voiceover"
+        data-track-index="2"
+      ></audio>
+
+      <audio
+        id="bgm"
+        src="assets/audio/bgm-loop.mp3"
+        data-start="0"
+        data-duration="114.5"
+        data-fade-in="0.5"
+        data-fade-out="2.0"
+        data-audio-group="music"
+        data-track-index="3"
+        data-automation="{&quot;version&quot;:1,&quot;lanes&quot;:[{&quot;target&quot;:&quot;volume&quot;,&quot;points&quot;:[{&quot;t&quot;:0.0,&quot;v&quot;:0.45},{&quot;t&quot;:0.15,&quot;v&quot;:0.45},{&quot;t&quot;:0.5,&quot;v&quot;:0.24},{&quot;t&quot;:16.15,&quot;v&quot;:0.24},{&quot;t&quot;:16.38,&quot;v&quot;:0.36},{&quot;t&quot;:16.62,&quot;v&quot;:0.24},{&quot;t&quot;:41.9,&quot;v&quot;:0.24},{&quot;t&quot;:42.18,&quot;v&quot;:0.38},{&quot;t&quot;:42.47,&quot;v&quot;:0.24},{&quot;t&quot;:66.05,&quot;v&quot;:0.24},{&quot;t&quot;:66.35,&quot;v&quot;:0.38},{&quot;t&quot;:66.67,&quot;v&quot;:0.24},{&quot;t&quot;:91.95,&quot;v&quot;:0.24},{&quot;t&quot;:92.22,&quot;v&quot;:0.38},{&quot;t&quot;:92.52,&quot;v&quot;:0.24},{&quot;t&quot;:111.85,&quot;v&quot;:0.24},{&quot;t&quot;:112.25,&quot;v&quot;:0.45},{&quot;t&quot;:114.5,&quot;v&quot;:0.45}]}]}"
+        data-fx-chain="{&quot;version&quot;:1,&quot;nodes&quot;:[{&quot;type&quot;:&quot;highpass&quot;,&quot;id&quot;:&quot;hp1&quot;,&quot;label&quot;:&quot;Remove sub-rumble&quot;,&quot;params&quot;:{&quot;frequency&quot;:80}},{&quot;type&quot;:&quot;peaking&quot;,&quot;id&quot;:&quot;carve1&quot;,&quot;label&quot;:&quot;Speech clarity carve&quot;,&quot;params&quot;:{&quot;frequency&quot;:2800,&quot;gain&quot;:-3.0,&quot;q&quot;:1.0}}]}"
+      ></audio>
+    </div>
+
+    <script>
+      const tl = gsap.timeline({ paused: true });
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>

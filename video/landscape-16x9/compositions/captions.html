@@ -1,0 +1,133 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    }
+    .cap-group {
+      position: absolute;
+      left: 140px;
+      right: 140px;
+      bottom: 48px;
+      display: flex;
+      justify-content: center;
+      text-align: center;
+      visibility: hidden;
+      opacity: 0;
+    }
+    .cap-pill {
+      display: inline-block;
+      padding: 12px 26px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.96);
+      border: 2px solid #E3E5DC;
+      box-shadow: 0 8px 20px rgba(48, 52, 59, 0.10);
+      font-size: 32px;
+      font-weight: 600;
+      line-height: 1.24;
+      color: #30343B;
+      max-width: 1620px;
+    }
+    .cap-spk {
+      color: #4A6B46;
+      font-weight: 700;
+      margin-right: 10px;
+    }
+  </style>
+
+  <div id="root" data-composition-id="captions" data-width="1920" data-height="1080">
+    <div id="c01" class="cap-group"><span class="cap-pill"><span class="cap-spk">Edgi:</span>Hello everyone,</span></div>
+    <div id="c02" class="cap-group"><span class="cap-pill"><span class="cap-spk">Edgi:</span>we are Team SibukTA from STMIK LIKMI,</span></div>
+    <div id="c03" class="cap-group"><span class="cap-pill"><span class="cap-spk">Edgi:</span>consisting of me, Edgi,</span></div>
+    <div id="c04" class="cap-group"><span class="cap-pill"><span class="cap-spk">Edgi:</span>Deffa, Jonathan, and Khaerul.</span></div>
+    <div id="c05" class="cap-group"><span class="cap-pill"><span class="cap-spk">Edgi:</span>For Case 1, Smarter Campus and Learning,</span></div>
+    <div id="c06" class="cap-group"><span class="cap-pill"><span class="cap-spk">Edgi:</span>we built LearnNexus, a persistent 2D virtual campus</span></div>
+    <div id="c07" class="cap-group"><span class="cap-pill"><span class="cap-spk">Edgi:</span>for university group projects.</span></div>
+
+    <div id="c08" class="cap-group"><span class="cap-pill"><span class="cap-spk">Deffa:</span>When we interviewed our classmates, everyone shared the same frustration:</span></div>
+    <div id="c09" class="cap-group"><span class="cap-pill"><span class="cap-spk">Deffa:</span>delegating tasks is messy,</span></div>
+    <div id="c10" class="cap-group"><span class="cap-pill"><span class="cap-spk">Deffa:</span>teammates fall out of sync,</span></div>
+    <div id="c11" class="cap-group"><span class="cap-pill"><span class="cap-spk">Deffa:</span>switching across chat apps and task boards causes communication errors,</span></div>
+    <div id="c12" class="cap-group"><span class="cap-pill"><span class="cap-spk">Deffa:</span>and standard campus portals feel boring.</span></div>
+    <div id="c13" class="cap-group"><span class="cap-pill"><span class="cap-spk">Deffa:</span>Research by Donelan and Kear in 2024 confirmed this same pattern.</span></div>
+    <div id="c14" class="cap-group"><span class="cap-pill"><span class="cap-spk">Deffa:</span>So LearnNexus solves this by connecting courses to a cozy, persistent 2D team studio.</span></div>
+
+    <div id="c15" class="cap-group"><span class="cap-pill"><span class="cap-spk">Khaerul:</span>Let's walk through the live prototype.</span></div>
+    <div id="c16" class="cap-group"><span class="cap-pill"><span class="cap-spk">Khaerul:</span>Students sign in with Demo Mode or create a personal account to launch their own space.</span></div>
+    <div id="c17" class="cap-group"><span class="cap-pill"><span class="cap-spk">Khaerul:</span>Inside the crisp pixel-art studio,</span></div>
+    <div id="c18" class="cap-group"><span class="cap-pill"><span class="cap-spk">Khaerul:</span>you walk with WASD and press E at four workstations:</span></div>
+    <div id="c19" class="cap-group"><span class="cap-pill"><span class="cap-spk">Khaerul:</span>Project Overview, Sprint Tasks,</span></div>
+    <div id="c20" class="cap-group"><span class="cap-pill"><span class="cap-spk">Khaerul:</span>Resource Library, and Team Whiteboard.</span></div>
+    <div id="c21" class="cap-group"><span class="cap-pill"><span class="cap-spk">Khaerul:</span>Here, we create a task and reload the browser,</span></div>
+    <div id="c22" class="cap-group"><span class="cap-pill"><span class="cap-spk">Khaerul:</span>every change saves directly to Postgres, so nothing is lost.</span></div>
+
+    <div id="c23" class="cap-group"><span class="cap-pill"><span class="cap-spk">Jonathan:</span>Now, look at two students collaborating live.</span></div>
+    <div id="c24" class="cap-group"><span class="cap-pill"><span class="cap-spk">Jonathan:</span>We separate React productivity drawers from Phaser 3 spatial rendering</span></div>
+    <div id="c25" class="cap-group"><span class="cap-pill"><span class="cap-spk">Jonathan:</span>through a typed event bridge,</span></div>
+    <div id="c26a" class="cap-group"><span class="cap-pill"><span class="cap-spk">Jonathan:</span>backed by Supabase Auth and Realtime,</span></div>
+    <div id="c26b" class="cap-group"><span class="cap-pill"><span class="cap-spk">Jonathan:</span>and 13 Postgres tables with Row Level Security.</span></div>
+    <div id="c27" class="cap-group"><span class="cap-pill"><span class="cap-spk">Jonathan:</span>As Nadia and Bima walk closer, proximity cues appear.</span></div>
+    <div id="c28" class="cap-group"><span class="cap-pill"><span class="cap-spk">Jonathan:</span>Studio Chat triggers live speech bubbles,</span></div>
+    <div id="c29" class="cap-group"><span class="cap-pill"><span class="cap-spk">Jonathan:</span>and whiteboard sticky notes and sketches sync immediately across both screens.</span></div>
+
+    <div id="c30" class="cap-group"><span class="cap-pill"><span class="cap-spk">Edgi:</span>Today, our student studio, live sync,</span></div>
+    <div id="c31" class="cap-group"><span class="cap-pill"><span class="cap-spk">Edgi:</span>personal space creation, and automated RLS,</span></div>
+    <div id="c32" class="cap-group"><span class="cap-pill"><span class="cap-spk">Edgi:</span>along with browser tests, are complete and live on Vercel.</span></div>
+    <div id="c33" class="cap-group"><span class="cap-pill"><span class="cap-spk">Edgi:</span>For Final Day, we will build Lecturer Studio Management, multi-zone campus portals,</span></div>
+    <div id="c34" class="cap-group"><span class="cap-pill"><span class="cap-spk">Edgi:</span>deliverable file uploads, and run structured peer usability tests.</span></div>
+    <div id="c35" class="cap-group"><span class="cap-pill"><span class="cap-spk">Edgi:</span>Thank you, and try LearnNexus now.</span></div>
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    const cues = [
+      ["#c01", 0.45, 1.24],
+      ["#c02", 1.32, 3.56],
+      ["#c03", 3.56, 5.52],
+      ["#c04", 5.60, 7.68],
+      ["#c05", 7.76, 10.10],
+      ["#c06", 10.18, 13.45],
+      ["#c07", 13.45, 16.16],
+      ["#c08", 16.60, 20.58],
+      ["#c09", 20.66, 22.14],
+      ["#c10", 22.22, 23.80],
+      ["#c11", 23.88, 27.86],
+      ["#c12", 27.94, 30.72],
+      ["#c13", 30.82, 35.42],
+      ["#c14", 35.50, 41.90],
+      ["#c15", 42.45, 44.08],
+      ["#c16", 44.16, 48.88],
+      ["#c17", 48.96, 50.58],
+      ["#c18", 50.66, 54.34],
+      ["#c19", 54.42, 56.76],
+      ["#c20", 56.84, 59.86],
+      ["#c21", 59.94, 63.56],
+      ["#c22", 63.66, 66.05],
+      ["#c23", 66.65, 69.00],
+      ["#c24", 69.10, 73.20],
+      ["#c25", 73.28, 74.96],
+      ["#c26a", 75.06, 77.70],
+      ["#c26b", 77.70, 80.82],
+      ["#c27", 80.92, 84.26],
+      ["#c28", 84.36, 86.80],
+      ["#c29", 86.88, 91.95],
+      ["#c30", 92.50, 95.12],
+      ["#c31", 95.22, 98.36],
+      ["#c32", 98.46, 101.52],
+      ["#c33", 101.60, 105.74],
+      ["#c34", 105.82, 109.60],
+      ["#c35", 109.68, 111.88]
+    ];
+
+    for (const [sel, start, end] of cues) {
+      tl.set(sel, { visibility: "visible", opacity: 0 }, start);
+      tl.to(sel, { opacity: 1, duration: 0.1, ease: "power2.out" }, start);
+      tl.to(sel, { opacity: 0, duration: 0.1, ease: "power2.in" }, Math.max(start + 0.12, end - 0.1));
+      tl.set(sel, { opacity: 0, visibility: "hidden" }, end);
+    }
+
+    window.__timelines["captions"] = tl;
+  </script>
+</template>

@@ -1,0 +1,150 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      background: #F7F4EC;
+      color: #30343B;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      overflow: hidden;
+    }
+    .bottom-wash {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 1340px;
+      bottom: 0;
+      background: #EEF1E8;
+      border-top: 2px solid #E3E5DC;
+    }
+    .top-pill {
+      position: absolute;
+      top: 240px;
+      left: 80px;
+      right: 80px;
+      height: 68px;
+      background: #FFFFFF;
+      border: 2px solid #C9D7BA;
+      border-radius: 14px;
+      padding: 0 22px;
+      display: flex;
+      align-items: center;
+      font-size: 28px;
+      font-weight: 700;
+      color: #343A40;
+      z-index: 6;
+    }
+    .stage-box {
+      position: absolute;
+      top: 324px;
+      left: 80px;
+      width: 920px;
+      height: 786px;
+      background: #FFFFFF;
+      border: 2px solid #E3E5DC;
+      border-radius: 16px;
+      z-index: 1;
+    }
+    .pixel-vid {
+      position: absolute;
+      top: 324px;
+      left: 80px;
+      width: 920px;
+      height: 786px;
+      object-fit: contain;
+      border-radius: 16px;
+      image-rendering: pixelated;
+      image-rendering: crisp-edges;
+      z-index: 2;
+    }
+    .payoff-pill {
+      position: absolute;
+      top: 344px;
+      left: 102px;
+      padding: 12px 22px;
+      border-radius: 10px;
+      background: #4A6B46;
+      color: #FFFFFF;
+      font-size: 28px;
+      font-weight: 700;
+      z-index: 8;
+    }
+  </style>
+
+  <div id="root" data-composition-id="s03-prototype" data-width="1080" data-height="1920">
+    <div class="bottom-wash" data-layout-ignore="true"></div>
+
+    <div class="top-pill">
+      <span id="vr-s3-step">Step 1 · Demo Mode or Personal Auth</span>
+    </div>
+
+    <div class="stage-box"></div>
+
+    <video
+      id="vr-entry"
+      class="clip pixel-vid"
+      src="assets/clips/take-a-entry-spaces-v.mp4"
+      data-start="0"
+      data-duration="6.43"
+      muted
+      playsinline
+    ></video>
+
+    <video
+      id="vr-walk"
+      class="clip pixel-vid"
+      src="assets/clips/take-a-walk-workstations-v.mp4"
+      data-start="6.43"
+      data-duration="7.30"
+      data-playback-rate="1.425"
+      muted
+      playsinline
+    ></video>
+
+    <video
+      id="vr-reswb"
+      class="clip pixel-vid"
+      src="assets/clips/take-a-resources-wb-v.mp4"
+      data-start="13.73"
+      data-duration="4.02"
+      data-playback-rate="1.01"
+      muted
+      playsinline
+    ></video>
+
+    <video
+      id="vr-reload"
+      class="clip pixel-vid"
+      src="assets/clips/take-a-reload-persist-v.mp4"
+      data-start="17.75"
+      data-duration="6.45"
+      data-playback-rate="0.95"
+      muted
+      playsinline
+    ></video>
+
+    <div id="vr-s3-payoff" class="clip payoff-pill" data-start="20.6" data-duration="3.6">Reloaded: Saved in Postgres</div>
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    const stepEl = document.querySelector("#vr-s3-step");
+
+    tl.call(() => {
+      if (stepEl) stepEl.textContent = "Step 1 · Demo Mode or Personal Auth";
+    }, [], 0);
+    tl.call(() => {
+      if (stepEl) stepEl.textContent = "Step 2 · WASD + [E] Overview & Sprint Tasks";
+    }, [], 6.43);
+    tl.call(() => {
+      if (stepEl) stepEl.textContent = "Step 3 · Resource Library & Whiteboard";
+    }, [], 13.73);
+    tl.call(() => {
+      if (stepEl) stepEl.textContent = "Step 4 · Browser Reload Persistence";
+    }, [], 17.75);
+
+    tl.fromTo("#vr-s3-payoff", { opacity: 0, y: -10 }, { opacity: 1, y: 0, duration: 0.25, ease: "power4.out" }, 20.6);
+
+    window.__timelines["s03-prototype"] = tl;
+  </script>
+</template>

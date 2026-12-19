@@ -24,6 +24,9 @@ recordings/
 # Supabase local temp
 supabase/.temp/
 
+# HyperFrames local cache and check snapshots
+.hyperframes/
+
 # OS / Editor
 .DS_Store
 *.local
