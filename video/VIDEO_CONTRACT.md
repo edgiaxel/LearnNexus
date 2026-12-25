@@ -1,5 +1,7 @@
 # Video Contract & Shared Boundaries: LearnNexus STACK 2026 Semifinal
 
+> **Historical artifact contract:** Applies to the existing semifinal renders and their source projects. It is not a current product-status document; submission and public reuse permissions remain unverified.
+
 > **Project:** LearnNexus (Team SibukTA, STMIK LIKMI)
 > **Deliverables:**
 > - Primary 16:9 (`1920x1080`, `30 fps`, H.264 + AAC): `submission/SibukTA_LearnNexus_Semifinal_Video_1080p.mp4`

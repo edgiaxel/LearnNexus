@@ -1,3 +1,5 @@
+> **Historical preliminary abstract:** Retained as a competition-era artifact. It predates the current source and is not an implementation status report.
+
 Identity Block
 
 Team name SibukTA

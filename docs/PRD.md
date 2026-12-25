@@ -3,14 +3,12 @@
 > A persistent, spatial academic workspace that connects academic spaces
 > with collaborative project workspaces.
 >
-> **Status:** Approved product requirements & direction update\
-> **Version:** 0.3\
-> **Last updated:** 24 November 2026\
+> **Status:** Product requirements and direction\
+> **Last updated:** 25 December 2026\
 > **Project:** STACK 2026 --- Case 1: Smarter Campus and Learning\
 > **Team:** SibukTA\
 > **Product direction:** Cozy Digital Campus --- Persistent 2D Virtual Campus & Pastel Productivity Workspace\
-> **Current delivery target:** STACK 2026 Semifinal submission, 30
-> November 2026, 23:59 WIB
+> **Delivery note:** The November 2026 semifinal deadline has passed. Submission and competition outcome are not verified in this repository snapshot.
 
 ------------------------------------------------------------------------
 
@@ -33,11 +31,8 @@
     campus, navigate to an assigned academic space, enter their team workspace,
     interact with workstations, access and update project information, tasks,
     or resources, and return later to find all changes preserved.
--   **Current project status:** Clean slate — starting **M0 (Audit,
-    Preparation & Shared Contract)**; product requirements and Cozy Digital
-    Campus direction approved.
--   **Next action:** Execute **M0 (Audit, Preparation & Shared Contract)**
-    before M1 application scaffold.
+-   **Current project status:** The repository contains a student-flow implementation and several deferred product areas. See [`MILESTONES.md`](MILESTONES.md) for source status and dated verification records.
+-   **Evidence rule:** Requirements describe intended behavior. Source presence does not prove current runtime behavior; historical checks retain their original dates.
 
 ### Important scope distinction
 
@@ -822,11 +817,11 @@ integrations require a separate product and technical decision.
 
 ## 10. Constraints and Dependencies
 
-### Confirmed project constraints
+### Historical competition constraints
 
 -   STACK 2026, Case 1: Smarter Campus and Learning.
 -   Team: SibukTA, four members.
--   Semifinal submission deadline: 30 November 2026, 23:59 WIB.
+-   Semifinal target deadline: 30 November 2026, 23:59 WIB (passed).
 -   Required submission includes a proposal PDF and an Instagram
     Reel/video link, according to the team's current understanding of
     the semifinal instructions. The latest official instructions remain
@@ -839,23 +834,13 @@ integrations require a separate product and technical decision.
 -   The immediate delivery is a demonstrable prototype, not a complete
     production application.
 
-### Dependencies to resolve in Part 3
+### Current technical and verification gates
 
--   Exact authentication/demo-entry approach.
--   Persistence mechanism for the demonstrator.
--   Whether the team can support real backend data within the deadline.
--   Realtime implementation boundary.
--   Hosting/deployment approach.
--   Asset availability and licensing.
--   Browser/device target for the live demonstration.
+The stack and implementation boundaries are recorded in [`ARCHITECTURE.md`](ARCHITECTURE.md). Current live-demo, database authorization, permissions, asset-rights, and competition-status gates are listed in [`MILESTONES.md`](MILESTONES.md).
 
 ### Delivery constraint
 
-The team has approximately seven days from 23 November to the 30
-November deadline. The product scope must therefore prioritize a small
-end-to-end student workflow. If time becomes constrained, remove
-optional features before compromising the core flow, verification,
-proposal, or video.
+The seven-day delivery window was a historical planning constraint for the semifinal submission. It is no longer an active project deadline.
 
 ## 11. Success and Definition of Done
 
@@ -1078,12 +1063,8 @@ sequence:
 
 -   `DESIGN.md` --- screen structure, interactions, visual direction,
     and UI states.
--   `ARCHITECTURE.md` --- technical architecture and implementation
-    decisions (Part 3).
--   `MILESTONE.md` --- delivery outcomes and progress map (Part 3).
--   `Mini_PRD.md` --- earlier Hybrid Studio product brief; superseded by
-    this PRD where scope or requirements differ after team approval.
--   `LearnNexus_Abstract.md` --- preliminary submission.
--   `docs/workflow/README.md` --- nine-part development workflow.
--   `docs/workflow/2_product-definition-and-design.md` --- Part 2
-    procedure.
+-   [`ARCHITECTURE.md`](ARCHITECTURE.md) --- technical structure and boundaries.
+-   [`MILESTONES.md`](MILESTONES.md) --- delivery status and dated evidence.
+-   [`DESIGN.md`](DESIGN.md) --- visual and interaction specification.
+-   [`ABSTRACT.md`](ABSTRACT.md) --- historical preliminary submission artifact.
+-   [`README.md`](../README.md) --- setup and repository overview.

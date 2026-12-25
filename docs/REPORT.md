@@ -1,5 +1,7 @@
 # LearnNexus: M4/M5 Engineering & Verification Report
 
+> **Historical record:** 26 November 2026. These checks were performed at the time and are not current results. This report predates M5.5 onboarding and the 19 December media-source commit; see [`MILESTONES.md`](MILESTONES.md) for later dated project records. No checks were rerun for the 25 December documentation update.
+
 - **Project:** LearnNexus (A Persistent Virtual Campus for Collaborative Project-Based Learning)
 - **Team:** SibukTA (STACK 2026 — Case 1: Smarter Campus and Learning)
 - **Baseline:** Track 1 M0-M4 Quality Freeze + Scoped M6/M9 complete & M5 Production Deployment live

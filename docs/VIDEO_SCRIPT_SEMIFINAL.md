@@ -1,6 +1,8 @@
 # LearnNexus: STACK 2026 Semifinal Video Voiceover & Edit Script
 
-- **Hard Limit:** Strictly `<= 2:00` (120 seconds) per `docs/STACK_2026.md`
+> **Historical production script:** The rendered files are in `submission/`. This script and its capture paths are retained as a production record, not a current recording checklist. Portal submission status is unknown.
+
+- **Original target:** `<= 2:00` (120 seconds); the local rules copy was removed. Verify organizer requirements from its official source before reuse.
 - **Target Runtime:** `1:50` to `1:54` (~250 spoken English words at a calm ~135 WPM pace, leaving a 6 to 10 second safety buffer)
 - **Specs:** `1920x1080` (`1080p`), `30 fps`, MP4 (`H.264` + `AAC`), clear English voiceover + burned-in English subtitles
 - **Source Footage on PC:**

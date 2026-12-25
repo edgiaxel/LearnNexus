@@ -2,6 +2,8 @@
 
 # LearnNexus: A Persistent Virtual Campus for Collaborative Project-Based Learning
 
+> **Historical competition artifact:** Prepared for STACK 2026. The repository contains a proposal PDF and signed-declaration file, but no submission receipt or result was found. This document is not the current product status report; see [`MILESTONES.md`](MILESTONES.md).
+
 **STACK 2026 Semifinal Proposal**  
 **Challenge Case:** Case 1: Smarter Campus and Learning  
 **Team:** SibukTA (STMIK LIKMI, Bandung)  
@@ -10,7 +12,7 @@
 **Source Repository:** [https://github.com/edgiaxel/LearnNexus](https://github.com/edgiaxel/LearnNexus)  
 **Submission Date:** 30 November 2026
 
-> *Formatting Note per STACK 2026 Handbook (`docs/STACK_2026.md`): This cover block, Section 7 (References, Third-Party Licenses, and Disclosures), and the appended signed Declaration of Originality (`submission/Declaration_Of_Originality.pdf`) are excluded from the 10-page A4 content limit. Sections 1 through 6 fit within 10 A4 content pages at 11 pt font, 1.15+ line spacing, and 2.5 cm margins.*
+> *Original formatting note: the cover, references/disclosures, and declaration were treated as outside the body-page limit in the team's STACK 2026 preparation. The official rules copy was removed from this repository; verify the organizer's current source before relying on a rule.*
 
 ---
 
@@ -211,7 +213,7 @@ Every release gate runs against real TypeScript compilation, live Supabase Postg
 
 ### 7.3 Material AI Assistance Disclosure
 
-Per STACK 2026 Technology and AI Usage Rule #4 (`docs/STACK_2026.md`):
+The following is the team's historical development disclosure for STACK 2026:
 
 - **Zero runtime AI features:** LearnNexus contains zero runtime AI features (no LLM API calls, chatbots, or AI agents inside the application).
 - **Development AI assistance:**

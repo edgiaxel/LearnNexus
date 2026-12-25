@@ -1,5 +1,7 @@
 # Review Notes: LearnNexus 16:9 Semifinal Video
 
+> Historical production QA notes for the existing render. Not revalidated during the 25 December 2026 documentation update.
+
 - **Creative calls:** Chose warm cream `#F7F4EC` editorial ground + real crisp `1080p` app gameplay over generic dark motion-graphic slides so every claim maps directly to verified M5.5 code (`UI-01..UI-08b`). Mastered all 4 teammates' raw audio files by removing blown takes and pauses `>0.30s` down to `0.10s`, normalizing loudness uniformly (`-18.8 dB` mean), and ducking `BGM.mp3` (`45% -> 24% -> 45%`).
 - **Fixes applied from snapshot & check review:**
   - Converted sub-stages inside `s01`..`s05` into `.clip` blocks so GSAP `immediateRender` never occluded prior stages (`0` lint/layout/craft/audio errors).

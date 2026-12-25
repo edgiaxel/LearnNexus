@@ -1,5 +1,7 @@
 # LearnNexus — Asset Pipeline Validation Report
 
+> **Historical validation record:** Results below describe the earlier pipeline run. The pipeline was not rerun during the 25 December 2026 documentation update.
+
 > Machine-readable source: `processed-assets/reports/validation-report.json`  
 > Pilot validation gate: `processed-assets/pilot-validation/pilot-validation-report.json`
 

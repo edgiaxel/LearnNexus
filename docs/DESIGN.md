@@ -3,12 +3,11 @@
 > Interface, visual system, and interaction specification for the LearnNexus persistent
 > 2D virtual campus.
 >
-> **Status:** Approved product & visual design specification\
-> **Version:** 0.3\
-> **Last updated:** 24 November 2026\
+> **Status:** Product and visual design specification\
+> **Last updated:** 25 December 2026\
 > **Related product requirements:** `PRD.md`\
 > **Visual Identity:** Cozy Digital Campus (Cozy pastel, minimal, friendly, approachable, pixel-art-inspired)\
-> **Current delivery target:** STACK 2026 Semifinal, 30 November 2026
+> **Delivery note:** The November 2026 semifinal deadline has passed. This remains the product design specification; see `MILESTONES.md` for source status and dated evidence.
 
 ------------------------------------------------------------------------
 
